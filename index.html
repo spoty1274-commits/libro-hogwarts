@@ -203,6 +203,7 @@ ul.warn li::before{background:#8a2a2a}
 .sphere{display:block;height:210px;width:auto;margin:4px auto 2px;mix-blend-mode:multiply}
 .card-img.dark{height:150px;border-radius:2px}
 .plate.herb{width:auto;height:180px}
+.cmp{width:100%;border-collapse:collapse;font-size:.78rem;margin:6px 0}.cmp th,.cmp td{border:1px solid rgba(26,106,71,.35);padding:2px 6px;text-align:center}.cmp th{font-family:var(--f-title);font-size:.68rem;color:#0e3d2a;background:rgba(26,106,71,.1)}.cmp td:first-child{text-align:left}
 .card-img{display:block;height:160px;width:auto;margin:6px auto 2px;border-radius:3px;box-shadow:0 5px 14px rgba(30,40,20,.4),0 0 0 1px rgba(30,40,20,.25)}
 .engr-row{display:flex;align-items:center;justify-content:center;gap:6px}
 .engr-row img{width:62%;height:auto;max-height:150px;object-fit:contain}
@@ -393,12 +394,18 @@ var BOOK = [
         '<div class="aside"><b>Para recordar</b>La fuerza física no equivale a poder mágico: hay que desarrollar tanto la mente como el cuerpo.</div>' }
    ],
    [ { t:'Encantamientos de levitación', html:
-        '<p class="lead">Wingardium Leviosa es el más conocido, pero antes se desarrollaron otros hechizos con resultados parecidos. Todos elevan objetos, cada uno a su manera.</p>'+
+        '<p class="lead">Wingardium Leviosa es el más conocido, pero existe otro conjuro de levitación, Levioso. Los dos elevan, cada uno a su manera.</p>'+
         '<div class="tiles">'+
-          '<div class="tile big">'+LEV_LEVIOSO+'<h4>Levioso</h4><p>Flotación vertical. Eleva y baja un objeto, pero hay que <strong>mantener contacto físico</strong> con él. Según la clase, sirve más para el combate.</p></div>'+
-          '<div class="tile big">'+LEV_WINGARDIUM+'<h4>Wingardium Leviosa</h4><p>Eleva objetos de <strong>mayor peso y dificultad</strong> sin necesidad de tocarlos.</p></div>'+
+          '<div class="tile big">'+LEV_WINGARDIUM+'<h4>Wingardium Leviosa</h4><p>Levitatorio. Movimiento: agitar y golpear. Se pronuncia <strong>levi-O-sa</strong>, nunca levio-SA. Eleva <strong>objetos</strong> y permite desplazarlos libremente; no funciona directamente sobre personas.</p></div>'+
+          '<div class="tile big">'+LEV_LEVIOSO+'<h4>Levioso</h4><p>Más antiguo, directo y brusco. Eleva objetos y <strong>personas</strong> y los mantiene suspendidos en un punto fijo, sin desplazarlos. Pide menos sutileza y poca concentración.</p></div>'+
         '</div>'+
-        '<div class="aside"><b>La clave</b>Levioso exige tocar el objeto; Wingardium Leviosa no.</div>' },
+        '<table class="cmp"><tr><th></th><th>Wingardium Leviosa</th><th>Levioso</th></tr>'+
+          '<tr><td>Eleva objetos</td><td>Sí</td><td>Sí</td></tr>'+
+          '<tr><td>Eleva personas</td><td>No</td><td>Sí</td></tr>'+
+          '<tr><td>Permite desplazar</td><td>Sí</td><td>No</td></tr>'+
+          '<tr><td>Tipo</td><td>Controlada y delicada</td><td>Fija y directa</td></tr>'+
+          '<tr><td>Utilidad</td><td>Manipular objetos</td><td>Inmovilizar y duelos</td></tr>'+
+        '</table>' },
      { t:'Práctica y dudas de clase', html:
         '<p>La profesora organizó la práctica por casas, empezando por Gryffindor, para que todos trabajaran Wingardium Leviosa.</p>'+
         '<div class="qa"><b>¿Cómo se llama la magia sin pronunciar el hechizo?</b>Magia no verbal.</div>'+
