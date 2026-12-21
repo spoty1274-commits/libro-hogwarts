@@ -249,6 +249,35 @@ var LEV_WINGARDIUM =
  '<svg class="ic" viewBox="0 0 64 44" aria-hidden="true"><rect x="30" y="4" width="22" height="14" rx="2" fill="#f4f6ea" stroke="#0e3d2a" stroke-width="1.6"/><g fill="#e8b84a"><use href="#spark" x="22" y="6" width="8" height="8"/><use href="#spark" x="54" y="18" width="7" height="7"/><use href="#spark" x="26" y="20" width="6" height="6"/></g><line x1="6" y1="40" x2="26" y2="28" stroke="#5a3d28" stroke-width="3" stroke-linecap="round"/><path d="M30 26 L40 22" stroke="#1a6a47" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="round"/></svg>';
 function shield(fill){ return '<svg class="ic" viewBox="0 0 24 28" aria-hidden="true"><use href="#shield" fill="'+fill+'"/></svg>'; }
 
+
+var ASTRO_SVG =
+ '<svg class="wand" viewBox="0 0 300 120" role="img" aria-label="Luna, planeta con anillo y estrellas">'+
+  '<ellipse cx="170" cy="62" rx="118" ry="34" fill="none" stroke="#7e9a88" stroke-width="1" stroke-dasharray="2 5" transform="rotate(-8 170 62)"/>'+
+  '<path d="M96 30 A30 30 0 1 0 96 94 A23 23 0 1 1 96 30Z" fill="#f4f6ea" stroke="#0e3d2a" stroke-width="1.4"/>'+
+  '<circle cx="176" cy="62" r="25" fill="#1a6a47" stroke="#0e3d2a" stroke-width="1.4"/>'+
+  '<path d="M160 52 q16 -8 32 4" fill="none" stroke="#46d69a" stroke-width="2" opacity=".6"/>'+
+  '<ellipse cx="176" cy="62" rx="46" ry="11" fill="none" stroke="#d9a441" stroke-width="3" transform="rotate(-18 176 62)"/>'+
+  '<circle cx="250" cy="34" r="9" fill="#b5533c" stroke="#0e3d2a" stroke-width="1.2"/>'+
+  '<g fill="#e8b84a"><use href="#spark" x="40" y="14" width="14" height="14"/><use href="#spark" x="232" y="82" width="12" height="12"/><use href="#spark" x="130" y="92" width="9" height="9"/></g>'+
+  '<g fill="#1a6a47"><use href="#spark" x="270" y="60" width="11" height="11"/><use href="#spark" x="120" y="12" width="10" height="10"/></g>'+
+ '</svg>';
+
+var MARTE_SVG =
+ '<svg viewBox="0 0 520 110" role="img" aria-label="Marte recibe 7 de 10 del Sol y transmite 4 de 10 a la Tierra">'+
+  '<circle cx="62" cy="50" r="40" fill="#e8b84a" opacity=".2"/><circle cx="62" cy="50" r="28" fill="url(#orb)"/>'+
+  '<circle cx="260" cy="50" r="18" fill="#b5533c" stroke="#0e3d2a" stroke-width="1.4"/>'+
+  '<circle cx="456" cy="50" r="24" fill="#1a6a47" stroke="#0e3d2a" stroke-width="1.4"/>'+
+  '<path d="M440 40 q10 -8 22 -2 M446 58 q12 6 20 -4" fill="none" stroke="#f4f6ea" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>'+
+  '<path d="M96 50 H236" stroke="#d9a441" stroke-width="3" stroke-linecap="round"/><path d="M228 43 L238 50 L228 57" fill="none" stroke="#d9a441" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<path d="M286 50 H426" stroke="#1a6a47" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M418 43 L428 50 L418 57" fill="none" stroke="#1a6a47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<g font-family="Cinzel,serif" fill="#122a1e" text-anchor="middle">'+
+   '<text x="62" y="102" font-size="11" letter-spacing=".5">SOL</text>'+
+   '<text x="260" y="102" font-size="11" letter-spacing=".5">MARTE</text>'+
+   '<text x="456" y="102" font-size="11" letter-spacing=".5">TIERRA</text>'+
+   '<text x="166" y="36" font-size="18" font-weight="700" fill="#8a5a10">7 / 10</text>'+
+   '<text x="356" y="36" font-size="18" font-weight="700" fill="#0e3d2a">4 / 10</text>'+
+  '</g></svg>';
+
 var BOOK = [
  { name:'Encantamientos', lessons:[
   { title:'Wingardium Leviosa y Leviosa', pages:[
@@ -309,6 +338,79 @@ var BOOK = [
         '<div class="qa"><b>¿Cómo se escribe squib?</b>S-Q-U-I-B.</div>' }
    ]
   ] }
+ ] },
+ { name:'Astronomía', art:'astro', lessons:[
+  { num:3, title:'E.M.A.', pages:[
+   [ { t:'Qué es el E.M.A.', html:
+        '<p class="lead">Los cuerpos celestes, como la Luna y los demás planetas, emiten una influencia mágica que nos traspasan a nosotros. Nuestro planeta tiene, además, su propio tipo de influencia mágica.</p>'+
+        '<p>El <strong>E.M.A.</strong> nos permite conocer la <strong>intensidad</strong> de esa influencia. No indica qué tipo de efecto produce el planeta, sino <strong>cuánto de ese efecto llega hasta nosotros</strong>.</p>'+
+        '<ul class="l">'+
+          '<li>Cuanto mayor es el E.M.A. de un cuerpo celeste, mayor es su influencia mágica sobre la Tierra.</li>'+
+          '<li>Conocer estos valores ayuda a elegir momentos favorables.</li>'+
+          '<li>También se puede usar en las pociones, porque al final es influencia mágica.</li>'+
+        '</ul>' },
+     { t:'Los cinco factores', html:
+        '<div class="aside" style="margin-top:0"><b>Apúntalos bien</b>Estos cinco factores determinan el E.M.A.</div>'+
+        '<div class="tiles" style="grid-template-columns:1fr 1fr">'+
+          '<div class="tile"><h4><span class="rn">I</span>Distancia al Sol</h4><p>No solo de la Tierra: también de los demás cuerpos celestes u objetos.</p></div>'+
+          '<div class="tile"><h4><span class="rn">II</span>Tamaño angular</h4><p>El tamaño con el que vemos un objeto astronómico desde la Tierra.</p></div>'+
+          '<div class="tile"><h4><span class="rn">III</span>Albedo</h4><p>La cantidad de luz y magia que refleja la superficie de un cuerpo celeste.</p></div>'+
+          '<div class="tile"><h4><span class="rn">IV</span>Fase</h4><p>Qué parte del objeto está iluminada y se ve desde la Tierra, como las fases de la Luna.</p></div>'+
+          '<div class="tile" style="grid-column:1/-1"><h4><span class="rn">V</span>Interferencia</h4><p>Cómo interactúa la magia de un cuerpo celeste con la de los otros.</p></div>'+
+        '</div>' }
+   ],
+   [ { t:'Distancia y energía del Sol', html:
+        '<p class="lead">La distancia pesa mucho. Mercurio, que está cerca del Sol, absorbe buena parte de la energía mágica que el Sol le transmite.</p>'+
+        '<ul class="l">'+
+          '<li>A nosotros esa influencia del Sol nos llega más tarde que a Mercurio, pero nos llega.</li>'+
+          '<li>Mercurio tiene mucha influencia mágica y la dirige también hacia la Tierra.</li>'+
+          '<li>Un planeta como Neptuno está mucho más alejado de nosotros que Mercurio.</li>'+
+          '<li>Importa tanto la cercanía a la Tierra como la cercanía al Sol.</li>'+
+        '</ul>' },
+     { t:'El caso de Marte', html:
+        '<figure class="fig" style="margin-inline:0">'+MARTE_SVG+'<div class="cap">Influencia mágica de Marte: la que recibe del Sol y la que nos transmite</div></figure>'+
+        '<p>Marte tiene un <strong>7 de 10</strong> de influencia mágica del Sol. Si la unificamos con la influencia que nos transmite a nosotros, que es la que hay que tener en cuenta, tiene un <strong>4 de 10</strong>.</p>'+
+        '<div class="aside"><b>Sale en el examen</b>Sobre todo el caso de Marte: 7 de 10 por el Sol y 4 de 10 hacia la Tierra.</div>'+
+        '<ul class="l" style="margin-top:8px">'+
+          '<li>Simboliza el peligro, la sangre y los conflictos. Su aparición puede anunciar batallas, violencia o enfrentamientos.</li>'+
+          '<li>También representa cosas buenas: fuerza de voluntad. A la vez, obstinación y dificultad para llegar a acuerdos.</li>'+
+        '</ul>' }
+   ],
+   [ { t:'Otros planetas', html:
+        '<div class="tiles">'+
+          '<div class="tile"><h4>Saturno</h4><p>Reflexión, empatía e imprudencia. Invita a mirar las situaciones desde otra perspectiva y a decidir con paciencia. Contiene caos y prefiere mantenerlo dentro, pero ese caos le daña a sí mismo.</p></div>'+
+          '<div class="tile"><h4>Júpiter</h4><p>Representa las fuerzas inevitables o imparables: los ciclos naturales de la vida y los acontecimientos de gran magnitud, como las epidemias.</p></div>'+
+        '</div>' },
+     { t:'Conjunción y sicigia', html:
+        '<p>Hay diferentes combinaciones de influencias planetarias. Las más importantes son estas dos:</p>'+
+        '<div class="tiles">'+
+          '<div class="tile"><h4>Conjunción</h4><p>Dos cuerpos celestes parecen encontrarse próximos en nuestro cielo.</p></div>'+
+          '<div class="tile"><h4>Sicigia</h4><p>Alineación de varios cuerpos celestes.</p></div>'+
+        '</div>'+
+        '<p><strong>Cuerpos celestes:</strong> planetas, estrellas, lunas, cometas, asteroides, nebulosas y galaxias.</p>'+
+        '<div class="aside"><b>Para el examen</b>Un cuerpo celeste es, principalmente, algo que orbita sobre sí mismo o sobre otro cuerpo. Si la pregunta dice "principalmente", tenlo en cuenta.</div>' }
+   ],
+   [ { t:'Usos del E.M.A.', html:
+        '<p>La influencia mágica del Sol llega también a la Luna, y de ahí a la Tierra. En clase se comentaron posibles efectos:</p>'+
+        '<ul class="l">'+
+          '<li>Las <strong>mareas</strong>, y con ellas los seres vivos del mar y las costas.</li>'+
+          '<li>Las <strong>plantas</strong> y los ingredientes de las pociones.</li>'+
+          '<li>El comportamiento de algunas criaturas, más tranquilas o más agresivas.</li>'+
+          '<li>Las maldiciones ligadas a la Luna, como la de los hombres lobo.</li>'+
+        '</ul>'+
+        '<div class="aside"><b>Para recordar</b>Las influencias planetarias pueden aumentar, disminuir o incluso cambiar por factores locales.</div>' },
+     { t:'La doctora Mansour', html:
+        '<p class="lead">La creadora del E.M.A. fue una antigua alumna de Hufflepuff: la doctora <strong>Ayesha S. Mansour</strong>.</p>'+
+        '<div class="aside" style="margin-top:0"><b>Se escribe</b>Dra. A-Y-E-S-H-A  S.  M-A-N-S-O-U-R. Saldrá en el examen.</div>'+
+        '<ul class="l" style="margin-top:8px">'+
+          '<li>Estudió durante 10 años la relación entre la influencia mágica y la Tierra, además del brillo de los planetas.</li>'+
+          '<li>Observó que los episodios de violencia eran más frecuentes cuando Marte brillaba con más intensidad, al ganar influencia directa del Sol. No siempre coincidían con su brillo máximo.</li>'+
+          '<li>Comprobó que el E.M.A. de un planeta es muchísimo mayor que el de la Luna, incluso con Luna llena.</li>'+
+          '<li>Defendía que estudiar el E.M.A. es importante, porque las influencias mágicas del cielo pueden ayudarnos a tomar mejores decisiones.</li>'+
+        '</ul>'+
+        '<div class="aside"><b>Siguiente</b>La profesora Granger explicará un encantamiento relacionado.</div>' }
+   ]
+  ] }
  ] }
 ];
 
@@ -316,8 +418,9 @@ var BOOK = [
 function roman(n){ var r=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];return r[n]||String(n); }
 var pages = [{ type:'toc', part:0 }, { type:'toc', part:1 }];
 BOOK.forEach(function(s){
+  if ((pages.length+1) % 2 === 0) pages.push({ type:'blank' });
   s.lessons.forEach(function(l,li){
-    l.n = li+1; l.page = pages.length+1;
+    l.n = l.num || li+1; l.page = pages.length+1;
     pages.push({ type:'title', s:s, l:l });
     var k = 0;
     l.pages.forEach(function(group){
@@ -366,7 +469,7 @@ function runText(p, left){ return p.type==='toc' ? 'Hogwarts · Apuntes de clase
 
 function pageHTML(i, side){
   var p = pages[i];
-  if (!p) return '<article class="pg '+side+' blank">'+CORNERS+'<div class="pg-in"><svg class="flo" viewBox="0 0 240 16"><use href="#flourish"/></svg></div></article>';
+  if (!p || p.type==='blank') return '<article class="pg '+side+' blank">'+CORNERS+'<div class="pg-in"><svg class="flo" viewBox="0 0 240 16"><use href="#flourish"/></svg></div></article>';
   var body = '', cls = '';
   if (p.type==='toc') {
     cls = ' toc-pg';
@@ -394,7 +497,7 @@ function pageHTML(i, side){
     p.l.pages.forEach(function(g){ g.forEach(function(sec){ chips += '<span>'+sec.t+'</span>'; }); });
     body = '<p class="kicker">Asignatura</p><h2>'+p.s.name+'</h2>'+
       '<svg class="flo" viewBox="0 0 240 16"><use href="#flourish"/></svg>'+
-      '<p class="les">Lección '+roman(p.l.n)+'</p><p class="lt">'+p.l.title+'</p>'+WAND_SVG+
+      '<p class="les">Lección '+roman(p.l.n)+'</p><p class="lt">'+p.l.title+'</p>'+(p.s.art==='astro' ? ASTRO_SVG : WAND_SVG)+
       '<div class="chips">'+chips+'</div>';
   } else {
     p.secs.forEach(function(sec){ body += secHTML(sec); });
