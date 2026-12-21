@@ -99,7 +99,7 @@ body{
 .spread.single{grid-template-columns:1fr}
 .spread::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 34px);width:68px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(30,40,20,.22) 40%,rgba(20,30,15,.42) 50%,rgba(30,40,20,.22) 60%,transparent);z-index:3}
 .spread.single::after{display:none}
-.ribbon{position:absolute;top:-4px;left:calc(50% + 44px);width:16px;height:86px;background:linear-gradient(90deg,#0c4a32,#1f8a5e 50%,#0c4a32);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);z-index:4;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.ribbon{position:absolute;top:-4px;right:64px;width:16px;height:86px;background:linear-gradient(90deg,#0c4a32,#1f8a5e 50%,#0c4a32);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);z-index:4;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
 .spread.single .ribbon{display:none}
 
 .pg{
@@ -200,6 +200,7 @@ ul.warn li::before{background:#8a2a2a}
 
 .plate{display:block;width:min(340px,92%);height:auto;margin:6px auto 2px}
 .plate-cap{font-family:var(--f-hand);font-style:italic;font-size:.8rem;color:var(--ink-soft);margin:2px 0 0;text-align:center;max-width:330px}
+.sphere{display:block;height:210px;width:auto;margin:4px auto 2px;mix-blend-mode:multiply}
 .card-img{display:block;height:160px;width:auto;margin:6px auto 2px;border-radius:3px;box-shadow:0 5px 14px rgba(30,40,20,.4),0 0 0 1px rgba(30,40,20,.25)}
 .engr-row{display:flex;align-items:center;justify-content:center;gap:6px}
 .engr-row img{width:62%;height:auto;max-height:150px;object-fit:contain}
@@ -335,7 +336,7 @@ var IC_WAND = '<svg class="ic" viewBox="0 0 24 24"><line x1="4" y1="20" x2="17" 
 var GOBLET_SVG = '<svg viewBox="0 0 60 84" role="img" aria-label="Copa"><g stroke="#0e3d2a" stroke-width="1.3"><path d="M8 8 H52 C52 38 38 52 30 52 C22 52 8 38 8 8Z" fill="#e8b84a"/><path d="M16 16 C18 32 24 42 30 44" fill="none" stroke="#fff3c4" stroke-width="2.4" stroke-linecap="round"/><rect x="27" y="52" width="6" height="18" fill="#c99a2e"/><ellipse cx="30" cy="74" rx="20" ry="6" fill="#c99a2e"/></g></svg>';
 var ARROW_SVG = '<svg class="arr" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 22 C20 6 38 6 52 20" fill="none" stroke="#1a6a47" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M44 12 L54 21 L41 26" fill="none" stroke="#1a6a47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#e8b84a"><use href="#spark" x="14" y="0" width="12" height="12"/><use href="#spark" x="34" y="26" width="9" height="9"/></g></svg>';
 function titleArt(s){
-  if (s.art === 'astro') return ASTRO_SVG;
+  if (s.art === 'astro') return '<img class="sphere" src="img/esfera.webp" alt="Grabado coloreado de una esfera armilar"><p class="plate-cap">La sphère artificielle ou armillaire oblique. N. de Fer, París, 1740.</p>';
   if (s.art === 'transf') return '<img class="plate" src="img/circe.webp" alt="Grabado antiguo: Circe transforma con su varita a un compañero de Ulises en cerdo"><p class="plate-cap">Circe transforma a los compañeros de Ulises. Grabado de Antonio Tempesta, Metamorfosis de Ovidio (1606).</p>';
   return '<img class="card-img" src="img/mago.webp" alt="El Mago, naipe de tarot antiguo, con una varita en la mano"><p class="plate-cap">El Mago, naipe de tarot de Jean Dodal, hacia 1700.</p>';
 }
