@@ -88,7 +88,7 @@ body{
 
 /* ---------- Libro abierto ---------- */
 .book{
-  position:relative;height:100%;width:100%;max-height:760px;border-radius:12px;padding:14px;
+  position:relative;height:100%;width:100%;max-height:880px;border-radius:12px;padding:14px;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"),
     linear-gradient(135deg,var(--leather-hi),var(--leather) 50%,#071d14);
@@ -117,6 +117,8 @@ body{
 .corner.bl{bottom:12px;left:12px;transform:scaleY(-1)}.corner.br{bottom:12px;right:12px;transform:scale(-1,-1)}
 .run{position:absolute;top:15px;left:56px;right:56px;text-align:center;font-family:var(--f-head);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);pointer-events:none}
 .pno{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);min-width:30px;height:22px;padding:0 8px;display:flex;align-items:center;justify-content:center;font-family:var(--f-head);font-size:.72rem;color:var(--emerald-deep);border:1px solid var(--rule);border-radius:2px;background:rgba(255,255,255,.35);pointer-events:none}
+.fit{transform-origin:top left}
+.title-pg .fit{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
 .pg.blank .pg-in{display:flex;align-items:center;justify-content:center}
 .pg.blank .flo{width:150px;color:var(--rule)}
 
@@ -152,7 +154,7 @@ ul.l li::before{content:"";position:absolute;left:3px;top:.55em;width:6px;height
 .qa b{display:block;font-family:var(--f-head);font-size:.74rem;letter-spacing:.06em;color:var(--emerald)}
 
 /* página de título */
-.title-pg .pg-in{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
+.title-pg .pg-in{display:flex;flex-direction:column;justify-content:center}
 .title-pg .kicker{font-family:var(--f-head);font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:var(--emerald);margin:0}
 .title-pg h2{font-family:var(--f-title);font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;margin:6px 0 2px;color:var(--emerald-deep);text-shadow:0 1px 0 rgba(255,255,255,.6)}
 .title-pg .les{font-family:var(--f-head);font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);margin:6px 0 0}
@@ -504,7 +506,7 @@ function pageHTML(i, side){
   }
   return '<article class="pg '+side+cls+'">'+CORNERS+
     '<div class="run">'+runText(p, side==='l')+'</div>'+
-    '<div class="pg-in">'+body+'</div><div class="pno">'+(i+1)+'</div></article>';
+    '<div class="pg-in"><div class="fit">'+body+'</div></div><div class="pno">'+(i+1)+'</div></article>';
 }
 
 function coverHTML(){
@@ -525,6 +527,7 @@ function render(){
     stage.innerHTML = '<div class="view book"><div class="spread single">'+pageHTML(pos,'r')+'</div></div>';
   }
   var step = wide() ? 2 : 1;
+  fitPages();
   document.getElementById('prev').disabled = pos < 0;
   document.getElementById('next').disabled = pos >= 0 && pos + step >= pages.length;
   document.getElementById('toIndex').disabled = pos === 0;
@@ -532,6 +535,25 @@ function render(){
   if (pos < 0) c.textContent = 'Portada';
   else if (wide() && pos+1 < pages.length) c.textContent = 'Páginas '+(pos+1)+' y '+(pos+2);
   else c.textContent = 'Página '+(pos+1);
+}
+
+
+/* Ajusta cada página para que su contenido quepa sin scroll */
+function fitPages(){
+  var ins = document.querySelectorAll('.pg-in');
+  Array.prototype.forEach.call(ins, function(pgIn){
+    var fit = pgIn.querySelector('.fit');
+    if (!fit) return;
+    fit.style.zoom = '';
+    pgIn.style.overflowY = 'hidden';
+    var cs = getComputedStyle(pgIn);
+    var avail = pgIn.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var z = 1;
+    while (fit.getBoundingClientRect().height > avail && z > 0.5) {
+      z -= 0.02; fit.style.zoom = z.toFixed(2);
+    }
+    if (fit.getBoundingClientRect().height > avail + 1) pgIn.style.overflowY = 'auto';
+  });
 }
 
 function show(n){
@@ -550,8 +572,18 @@ document.addEventListener('click', function(e){
   e.preventDefault();
   show(+a.getAttribute('data-go'));
 });
-document.getElementById('prev').addEventListener('click', function(){ show(pos <= 0 ? -1 : pos - (wide()?2:1)); });
-document.getElementById('next').addEventListener('click', function(){ show(pos < 0 ? 0 : pos + (wide()?2:1)); });
+function stepTo(dir){
+  var step = wide() ? 2 : 1;
+  var n = pos < 0 ? (dir > 0 ? 0 : -1) : pos + dir*step;
+  if (!wide()) {
+    while (n >= 0 && n < pages.length && pageHTML(n,'r').indexOf('pg r blank') > -1) n += dir;
+  }
+  if (n < 0) return -1;
+  if (n >= pages.length) return pos;
+  return n;
+}
+document.getElementById('prev').addEventListener('click', function(){ show(stepTo(-1)); });
+document.getElementById('next').addEventListener('click', function(){ show(stepTo(1)); });
 document.getElementById('toIndex').addEventListener('click', function(){ show(0); });
 document.addEventListener('keydown', function(e){
   if (e.key==='ArrowRight') document.getElementById('next').click();
@@ -561,9 +593,11 @@ window.addEventListener('hashchange', function(){
   var m = /^#pag-(\d+)$/.exec(location.hash);
   if (m && (+m[1]-1) !== pos) show(+m[1]-1);
 });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPages);
+window.addEventListener('load', fitPages);
 var lastWide = wide();
 window.addEventListener('resize', function(){
-  if (wide() !== lastWide) { lastWide = wide(); show(pos); }
+  if (wide() !== lastWide) { lastWide = wide(); show(pos); } else { fitPages(); }
 });
 
 /* brasas flotantes */
