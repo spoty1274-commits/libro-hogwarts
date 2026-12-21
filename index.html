@@ -148,7 +148,7 @@ ul.l li::before{content:"";position:absolute;left:3px;top:.55em;width:6px;height
 .aside b{font-family:var(--f-head);font-style:normal;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--emerald);display:block;margin-bottom:1px}
 .quote{position:relative;margin:10px 0 0;padding:10px 16px;text-align:center;font-family:var(--f-hand);font-style:italic;font-size:1.08rem;color:var(--emerald-deep);background:linear-gradient(90deg,transparent,rgba(26,106,71,.1),transparent);border-top:1px solid rgba(26,106,71,.3);border-bottom:1px solid rgba(26,106,71,.3)}
 .fig{margin:8px 0 6px;padding:6px 8px 4px;background:rgba(255,255,255,.3);border:1px solid rgba(26,106,71,.3);border-radius:3px}
-.fig svg{display:block;width:100%;height:auto}
+.fig svg{display:block;width:100%;height:auto;max-height:150px}
 .fig figcaption,.fig .cap{font-family:var(--f-hand);font-style:italic;font-size:.88rem;text-align:center;color:var(--ink-soft)}
 .qa{margin:0 0 8px}
 .qa b{display:block;font-family:var(--f-head);font-size:.74rem;letter-spacing:.06em;color:var(--emerald)}
@@ -181,6 +181,21 @@ ul.l li::before{content:"";position:absolute;left:3px;top:.55em;width:6px;height
 .toc .secs{margin:2px 0 6px 22px}
 .toc .secs .t{font-size:.97rem}
 .toc .secs .rn{display:inline-block;min-width:2.1em;font-family:var(--f-head);font-size:.66rem;color:var(--emerald)}
+
+
+.formula{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 6px;padding:10px 8px;background:rgba(255,255,255,.3);border:1px solid rgba(26,106,71,.3);border-radius:3px;font-family:var(--f-head);color:var(--ink)}
+.formula .par{font-family:var(--f-body);font-weight:400;font-size:4.2rem;line-height:.8;color:var(--emerald)}
+.formula .frac{display:flex;flex-direction:column;align-items:stretch;text-align:center}
+.formula .nu{padding:2px 6px 8px;border-bottom:2px solid var(--ink);display:flex;gap:10px;align-items:flex-start;justify-content:center}
+.formula .de{padding:8px 6px 2px;display:flex;gap:10px;align-items:flex-start;justify-content:center}
+.formula .term{display:flex;flex-direction:column;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.04em;line-height:1.15}
+.formula .term small{font-family:var(--f-hand);font-style:italic;font-weight:400;font-size:.82rem;letter-spacing:0;color:var(--ink-soft)}
+.formula .op{font-size:1.2rem;align-self:center;color:var(--emerald)}
+.formula .z{font-family:var(--f-title);font-size:2.1rem;color:#8a2a2a;margin-left:4px}
+ul.warn{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+ul.warn li::before{background:#8a2a2a}
+.hazard{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:700;font-size:.9rem;letter-spacing:.05em;color:#8a2a2a;margin:0 0 6px}
+.hazard svg{width:26px;height:26px;flex:none}
 
 /* barra */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -279,6 +294,34 @@ var MARTE_SVG =
    '<text x="166" y="36" font-size="18" font-weight="700" fill="#8a5a10">7 / 10</text>'+
    '<text x="356" y="36" font-size="18" font-weight="700" fill="#0e3d2a">4 / 10</text>'+
   '</g></svg>';
+
+var TRANSF_SVG =
+ '<svg class="wand" viewBox="0 0 300 120" role="img" aria-label="Un ratón se transforma en una copa">'+
+  '<g stroke="#0e3d2a" stroke-width="1.3">'+
+   '<path d="M40 86 C12 92 10 62 26 58" fill="none" stroke-linecap="round"/>'+
+   '<ellipse cx="62" cy="82" rx="29" ry="15" fill="#cfd5c0"/>'+
+   '<ellipse cx="96" cy="76" rx="13" ry="9" fill="#cfd5c0"/>'+
+   '<circle cx="90" cy="65" r="6" fill="#e3b9a8"/>'+
+   '<circle cx="106" cy="76" r="2" fill="#0e3d2a"/><circle cx="98" cy="73" r="1.6" fill="#0e3d2a"/>'+
+   '<path d="M52 96 v8 M74 96 v8" stroke-linecap="round"/>'+
+  '</g>'+
+  '<path d="M122 76 C150 56 172 56 196 70" fill="none" stroke="#1a6a47" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 5"/>'+
+  '<path d="M188 62 L199 71 L186 76" fill="none" stroke="#1a6a47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<g fill="#e8b84a"><use href="#spark" x="140" y="40" width="14" height="14"/><use href="#spark" x="168" y="86" width="10" height="10"/><use href="#spark" x="236" y="14" width="12" height="12"/></g>'+
+  '<g fill="#1a6a47"><use href="#spark" x="160" y="28" width="9" height="9"/><use href="#spark" x="276" y="52" width="9" height="9"/></g>'+
+  '<g stroke="#0e3d2a" stroke-width="1.3">'+
+   '<path d="M214 38 H262 C262 66 248 80 238 80 C228 80 214 66 214 38Z" fill="#e8b84a"/>'+
+   '<path d="M222 46 C224 62 232 70 238 72" fill="none" stroke="#fff3c4" stroke-width="2.2" stroke-linecap="round"/>'+
+   '<rect x="235" y="80" width="6" height="18" fill="#c99a2e"/>'+
+   '<ellipse cx="238" cy="102" rx="20" ry="6" fill="#c99a2e"/>'+
+  '</g>'+
+ '</svg>';
+
+var WARN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L23 21 H1 Z" fill="#f4f6ea" stroke="#8a2a2a" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9 V15" stroke="#8a2a2a" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="18" r="1.2" fill="#8a2a2a"/></svg>';
+function pillar(svg, title, text){ return '<div class="tile"><h4>'+svg+title+'</h4><p>'+text+'</p></div>'; }
+var IC_MIND = '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#1a6a47" stroke-width="1.5"/><circle cx="12" cy="9" r="3" fill="#1a6a47"/><path d="M6.5 18 C8 14 16 14 17.5 18" fill="#1a6a47"/></svg>';
+var IC_EYE = '<svg class="ic" viewBox="0 0 24 24"><path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12Z" fill="none" stroke="#1a6a47" stroke-width="1.5"/><circle cx="12" cy="12" r="3.4" fill="#1a6a47"/></svg>';
+var IC_WAND = '<svg class="ic" viewBox="0 0 24 24"><line x1="4" y1="20" x2="17" y2="7" stroke="#1a6a47" stroke-width="2.2" stroke-linecap="round"/><g fill="#d9a441"><use href="#spark" x="14" y="1" width="9" height="9"/><use href="#spark" x="2" y="6" width="6" height="6"/></g></svg>';
 
 var BOOK = [
  { name:'Encantamientos', lessons:[
@@ -413,6 +456,38 @@ var BOOK = [
         '<div class="aside"><b>Siguiente</b>La profesora Granger explicará un encantamiento relacionado.</div>' }
    ]
   ] }
+ ] },
+ { name:'Transformaciones', art:'transf', lessons:[
+  { num:1, title:'Introducción, Fórmula y Peligros de la Transfiguración', pages:[
+   [ { t:'Qué es la Transfiguración', html:
+        '<p class="lead">La Transfiguración es la rama de la magia que altera la estructura interna y molecular de una entidad, modificando su naturaleza para convertirla en otra distinta.</p>'+
+        '<figure class="fig" style="margin-inline:0">'+TRANSF_SVG+'<div class="cap">Alteración de la estructura molecular: un ratón se convierte en una copa</div></figure>' },
+     { t:'Los tres pilares', html:
+        '<div class="tiles" style="grid-template-columns:1fr">'+
+          pillar(IC_MIND,'Concentración absoluta','Mantener la mente centrada en todo momento, sin distracciones. La más mínima duda puede alterar o hacer fracasar la transformación.')+
+          pillar(IC_EYE,'Visualización exacta','Imaginar con total claridad el resultado final, comprendiendo su forma, tamaño, textura y naturaleza.')+
+          pillar(IC_WAND,'Movimiento de varita limpio','Un gesto preciso, firme y fluido. Debe ser claro, determinado y sin titubeos.')+
+        '</div>'+
+        '<div class="aside"><b>Para recordar</b>Los tres elementos actúan de forma conjunta. La falta de uno de ellos compromete la estabilidad de la transformación.</div>' }
+   ],
+   [ { t:'La fórmula de la Transfiguración', html:
+        '<div class="formula">'+
+          '<span class="par">(</span>'+
+          '<div class="frac">'+
+            '<div class="nu"><span class="term">Poder de la varita<small>energía canalizada</small></span><span class="op">+</span><span class="term">Concentración<small>absoluta</small></span></div>'+
+            '<div class="de"><span class="term">Vitalidad<small>o actividad atómica</small></span><span class="op">+</span><span class="term">Masa<small>cantidad de materia</small></span></div>'+
+          '</div>'+
+          '<span class="par">)</span><span class="z">× Z</span>'+
+        '</div>'+
+        '<p>Donde <strong>Z</strong> representa un factor desconocido, que puede variar según la naturaleza del objeto, su complejidad y otros elementos mágicos que aún no comprendemos por completo.</p>' },
+     { t:'Advertencias', html:
+        '<div class="hazard">'+WARN_ICON+'Efectos de una Transfiguración incorrecta</div>'+
+        '<ul class="l warn">'+
+          '<li>Dolor</li><li>Despartición</li><li>Desgarramientos mortales</li><li>Privación de la vida</li><li>Atascamientos</li><li>Deformaciones</li><li>Inmovilización</li><li>Empalme</li>'+
+        '</ul>'+
+        '<div class="aside"><b>Prudencia</b>Una Transfiguración mal ejecutada puede provocar daños graves y permanentes. Hay que practicar siempre con prudencia y bajo la supervisión del profesor.</div>' }
+   ]
+  ] }
  ] }
 ];
 
@@ -499,7 +574,7 @@ function pageHTML(i, side){
     p.l.pages.forEach(function(g){ g.forEach(function(sec){ chips += '<span>'+sec.t+'</span>'; }); });
     body = '<p class="kicker">Asignatura</p><h2>'+p.s.name+'</h2>'+
       '<svg class="flo" viewBox="0 0 240 16"><use href="#flourish"/></svg>'+
-      '<p class="les">Lección '+roman(p.l.n)+'</p><p class="lt">'+p.l.title+'</p>'+(p.s.art==='astro' ? ASTRO_SVG : WAND_SVG)+
+      '<p class="les">Lección '+roman(p.l.n)+'</p><p class="lt">'+p.l.title+'</p>'+(p.s.art==='astro' ? ASTRO_SVG : (p.s.art==='transf' ? TRANSF_SVG : WAND_SVG))+
       '<div class="chips">'+chips+'</div>';
   } else {
     p.secs.forEach(function(sec){ body += secHTML(sec); });
