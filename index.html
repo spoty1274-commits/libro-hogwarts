@@ -197,6 +197,15 @@ ul.warn li::before{background:#8a2a2a}
 .hazard{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:700;font-size:.9rem;letter-spacing:.05em;color:#8a2a2a;margin:0 0 6px}
 .hazard svg{width:26px;height:26px;flex:none}
 
+
+.plate{display:block;width:min(340px,92%);height:auto;margin:6px auto 2px}
+.plate-cap{font-family:var(--f-hand);font-style:italic;font-size:.8rem;color:var(--ink-soft);margin:2px 0 0;text-align:center;max-width:330px}
+.card-img{display:block;height:160px;width:auto;margin:6px auto 2px;border-radius:3px;box-shadow:0 5px 14px rgba(30,40,20,.4),0 0 0 1px rgba(30,40,20,.25)}
+.engr-row{display:flex;align-items:center;justify-content:center;gap:6px}
+.engr-row img{width:62%;height:auto;max-height:150px;object-fit:contain}
+.engr-row svg{width:20%;height:auto;max-height:110px}
+.engr-row .arr{width:12%;height:auto}
+
 /* barra */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .bar .mid{display:flex;align-items:center;gap:14px;font-family:var(--f-head);font-size:.7rem;letter-spacing:.2em;color:var(--silver-mid);text-transform:uppercase}
@@ -322,6 +331,14 @@ function pillar(svg, title, text){ return '<div class="tile"><h4>'+svg+title+'</
 var IC_MIND = '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#1a6a47" stroke-width="1.5"/><circle cx="12" cy="9" r="3" fill="#1a6a47"/><path d="M6.5 18 C8 14 16 14 17.5 18" fill="#1a6a47"/></svg>';
 var IC_EYE = '<svg class="ic" viewBox="0 0 24 24"><path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12Z" fill="none" stroke="#1a6a47" stroke-width="1.5"/><circle cx="12" cy="12" r="3.4" fill="#1a6a47"/></svg>';
 var IC_WAND = '<svg class="ic" viewBox="0 0 24 24"><line x1="4" y1="20" x2="17" y2="7" stroke="#1a6a47" stroke-width="2.2" stroke-linecap="round"/><g fill="#d9a441"><use href="#spark" x="14" y="1" width="9" height="9"/><use href="#spark" x="2" y="6" width="6" height="6"/></g></svg>';
+
+var GOBLET_SVG = '<svg viewBox="0 0 60 84" role="img" aria-label="Copa"><g stroke="#0e3d2a" stroke-width="1.3"><path d="M8 8 H52 C52 38 38 52 30 52 C22 52 8 38 8 8Z" fill="#e8b84a"/><path d="M16 16 C18 32 24 42 30 44" fill="none" stroke="#fff3c4" stroke-width="2.4" stroke-linecap="round"/><rect x="27" y="52" width="6" height="18" fill="#c99a2e"/><ellipse cx="30" cy="74" rx="20" ry="6" fill="#c99a2e"/></g></svg>';
+var ARROW_SVG = '<svg class="arr" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 22 C20 6 38 6 52 20" fill="none" stroke="#1a6a47" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M44 12 L54 21 L41 26" fill="none" stroke="#1a6a47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#e8b84a"><use href="#spark" x="14" y="0" width="12" height="12"/><use href="#spark" x="34" y="26" width="9" height="9"/></g></svg>';
+function titleArt(s){
+  if (s.art === 'astro') return ASTRO_SVG;
+  if (s.art === 'transf') return '<img class="plate" src="img/circe.webp" alt="Grabado antiguo: Circe transforma con su varita a un compañero de Ulises en cerdo"><p class="plate-cap">Circe transforma a los compañeros de Ulises. Grabado de Antonio Tempesta, Metamorfosis de Ovidio (1606).</p>';
+  return '<img class="card-img" src="img/mago.webp" alt="El Mago, naipe de tarot antiguo, con una varita en la mano"><p class="plate-cap">El Mago, naipe de tarot de Jean Dodal, hacia 1700.</p>';
+}
 
 var BOOK = [
  { name:'Encantamientos', lessons:[
@@ -461,7 +478,7 @@ var BOOK = [
   { num:1, title:'Introducción, Fórmula y Peligros de la Transfiguración', pages:[
    [ { t:'Qué es la Transfiguración', html:
         '<p class="lead">La Transfiguración es la rama de la magia que altera la estructura interna y molecular de una entidad, modificando su naturaleza para convertirla en otra distinta.</p>'+
-        '<figure class="fig" style="margin-inline:0">'+TRANSF_SVG+'<div class="cap">Alteración de la estructura molecular: un ratón se convierte en una copa</div></figure>' },
+        '<figure class="fig" style="margin-inline:0"><div class="engr-row"><img src="img/raton.webp" alt="Grabado antiguo de dos ratones domésticos">'+ARROW_SVG+GOBLET_SVG+'</div><div class="cap">Alteración de la estructura molecular: un ratón se convierte en una copa. Lámina de The Naturalist\'s Library (Jardine).</div></figure>' },
      { t:'Los tres pilares', html:
         '<div class="tiles" style="grid-template-columns:1fr">'+
           pillar(IC_MIND,'Concentración absoluta','Mantener la mente centrada en todo momento, sin distracciones. La más mínima duda puede alterar o hacer fracasar la transformación.')+
@@ -574,7 +591,7 @@ function pageHTML(i, side){
     p.l.pages.forEach(function(g){ g.forEach(function(sec){ chips += '<span>'+sec.t+'</span>'; }); });
     body = '<p class="kicker">Asignatura</p><h2>'+p.s.name+'</h2>'+
       '<svg class="flo" viewBox="0 0 240 16"><use href="#flourish"/></svg>'+
-      '<p class="les">Lección '+roman(p.l.n)+'</p><p class="lt">'+p.l.title+'</p>'+(p.s.art==='astro' ? ASTRO_SVG : (p.s.art==='transf' ? TRANSF_SVG : WAND_SVG))+
+      '<p class="les">Lección '+roman(p.l.n)+'</p><p class="lt">'+p.l.title+'</p>'+titleArt(p.s)+
       '<div class="chips">'+chips+'</div>';
   } else {
     p.secs.forEach(function(sec){ body += secHTML(sec); });
@@ -603,6 +620,7 @@ function render(){
   }
   var step = wide() ? 2 : 1;
   fitPages();
+  Array.prototype.forEach.call(stage.querySelectorAll('img'), function(im){ if (!im.complete) im.addEventListener('load', fitPages); });
   document.getElementById('prev').disabled = pos < 0;
   document.getElementById('next').disabled = pos >= 0 && pos + step >= pages.length;
   document.getElementById('toIndex').disabled = pos === 0;
