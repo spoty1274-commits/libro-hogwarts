@@ -201,6 +201,8 @@ ul.warn li::before{background:#8a2a2a}
 .plate{display:block;width:min(340px,92%);height:auto;margin:6px auto 2px}
 .plate-cap{font-family:var(--f-hand);font-style:italic;font-size:.8rem;color:var(--ink-soft);margin:2px 0 0;text-align:center;max-width:330px}
 .sphere{display:block;height:210px;width:auto;margin:4px auto 2px;mix-blend-mode:multiply}
+.card-img.dark{height:150px;border-radius:2px}
+.plate.herb{width:auto;height:180px}
 .card-img{display:block;height:160px;width:auto;margin:6px auto 2px;border-radius:3px;box-shadow:0 5px 14px rgba(30,40,20,.4),0 0 0 1px rgba(30,40,20,.25)}
 .engr-row{display:flex;align-items:center;justify-content:center;gap:6px}
 .engr-row img{width:62%;height:auto;max-height:150px;object-fit:contain}
@@ -336,6 +338,8 @@ var IC_WAND = '<svg class="ic" viewBox="0 0 24 24"><line x1="4" y1="20" x2="17" 
 var GOBLET_SVG = '<svg viewBox="0 0 60 84" role="img" aria-label="Copa"><g stroke="#0e3d2a" stroke-width="1.3"><path d="M8 8 H52 C52 38 38 52 30 52 C22 52 8 38 8 8Z" fill="#e8b84a"/><path d="M16 16 C18 32 24 42 30 44" fill="none" stroke="#fff3c4" stroke-width="2.4" stroke-linecap="round"/><rect x="27" y="52" width="6" height="18" fill="#c99a2e"/><ellipse cx="30" cy="74" rx="20" ry="6" fill="#c99a2e"/></g></svg>';
 var ARROW_SVG = '<svg class="arr" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 22 C20 6 38 6 52 20" fill="none" stroke="#1a6a47" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M44 12 L54 21 L41 26" fill="none" stroke="#1a6a47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#e8b84a"><use href="#spark" x="14" y="0" width="12" height="12"/><use href="#spark" x="34" y="26" width="9" height="9"/></g></svg>';
 function titleArt(s){
+  if (s.art === 'herb') return '<img class="plate herb" src="img/mandragora.webp" alt="Grabado antiguo de una mandrágora con hojas, flores y fruto"><p class="plate-cap">Mandrágora con sus flores y su fruto. Grabado antiguo, siglo XVIII.</p>';
+  if (s.art === 'dark') return '<img class="card-img dark" src="img/calavera.webp" alt="Grabado antiguo de una calavera con corona de flores entre dos velas"><p class="plate-cap">Calavera entre velas, con reloj de arena. Grabado antiguo.</p>';
   if (s.art === 'astro') return '<img class="sphere" src="img/esfera.webp" alt="Grabado coloreado de una esfera armilar"><p class="plate-cap">La sphère artificielle ou armillaire oblique. N. de Fer, París, 1740.</p>';
   if (s.art === 'transf') return '<img class="plate" src="img/circe.webp" alt="Grabado antiguo: Circe transforma con su varita a un compañero de Ulises en cerdo"><p class="plate-cap">Circe transforma a los compañeros de Ulises. Grabado de Antonio Tempesta, Metamorfosis de Ovidio (1606).</p>';
   return '<img class="card-img" src="img/mago.webp" alt="El Mago, naipe de tarot antiguo, con una varita en la mano"><p class="plate-cap">El Mago, naipe de tarot de Jean Dodal, hacia 1700.</p>';
@@ -403,6 +407,25 @@ var BOOK = [
   ] }
  ] },
  { name:'Astronomía', art:'astro', lessons:[
+  { num:1, title:'El cielo y la magia', pages:[
+   [ { t:'Qué estudia la astronomía', html:
+        '<p class="lead">Es la ciencia que estudia el universo y los cuerpos celestes. Muggles y magos miramos el mismo cielo, aunque nos hacemos preguntas distintas.</p>'+
+        '<div class="tiles">'+
+          '<div class="tile"><h4><span class="rn">I</span>Astronomía muggle</h4><p>Mediante la observación y las matemáticas, descubren cuerpos celestes y estudian cómo funciona el universo.</p></div>'+
+          '<div class="tile"><h4><span class="rn">II</span>Astronomía mágica</h4><p>Estudiamos también la magia del universo y cómo puede influir la Luna en nuestra vida y en los hechizos que lanzamos con la varita.</p></div>'+
+        '</div>' },
+     { t:'La luz de Lumos', html:
+        '<p>Según lo que contaron en clase, la luz de Lumos procede de un <strong>grimorio oculto</strong>. En él brilla con intensidad una estrella, un cuerpo celeste.</p>' }
+   ],
+   [ { t:'Astrología', html:
+        '<p>Estudia las relaciones entre las posiciones de los astros.</p>' },
+     { t:'Observación de las estrellas', html:
+        '<p>Anotamos la posición y el movimiento de los cuerpos celestes para investigar su posible relación con la magia.</p>' },
+     { t:'Más allá de nuestro planeta', html:
+        '<p>La magia que estudiamos en Encantamientos, Criaturas Mágicas y Pociones también afecta a todos los seres vivos. Hasta en los fenómenos que ocurren más allá de la Tierra podemos encontrarla.</p>'+
+        '<div class="aside"><b>Para recordar</b>Muggles y magos observan el mismo cielo: la diferencia está en las preguntas que se hacen.</div>' }
+   ]
+  ] },
   { num:3, title:'E.M.A.', pages:[
    [ { t:'Qué es el E.M.A.', html:
         '<p class="lead">Los cuerpos celestes, como la Luna y los demás planetas, emiten una influencia mágica que nos traspasan a nosotros. Nuestro planeta tiene, además, su propio tipo de influencia mágica.</p>'+
@@ -506,6 +529,108 @@ var BOOK = [
         '<div class="aside"><b>Prudencia</b>Una Transfiguración mal ejecutada puede provocar daños graves y permanentes. Hay que practicar siempre con prudencia y bajo la supervisión del profesor.</div>' }
    ]
   ] }
+ ] },
+ { name:'Herbología', art:'herb', lessons:[
+  { num:2, title:'Herramientas, abonos y calderos', pages:[
+   [ { t:'Herramientas de trabajo', html:
+        '<ul class="l">'+
+          '<li><strong>Guantes de piel de dragón.</strong> Protegen frente a espinas, mordeduras y sustancias mágicas.</li>'+
+          '<li><strong>Orejeras protectoras.</strong> Necesarias para trabajar con plantas como las mandrágoras.</li>'+
+          '<li><strong>Varita.</strong> Muy útil: permite evitar el contacto directo y hacer varias cosas con la planta, como darle agua o luz, o recortarla.</li>'+
+          '<li><strong>Resto de ropajes.</strong> Calzado, delantal, traje… y la <strong>máscara protectora</strong>, necesaria con plantas que desprenden vapores.</li>'+
+          '<li><strong>Otras herramientas</strong> para plantas no mágicas: pala, rastrillo, regadera…</li>'+
+        '</ul>' },
+     { t:'Tipos de abono', html:
+        '<div class="tiles">'+
+          '<div class="tile"><h4><span class="rn">I</span>Estiércol de dragón</h4><p>Muy potente. Puede mezclarse o usarse solo, para plantas que puedan resistirlo.</p></div>'+
+          '<div class="tile"><h4><span class="rn">II</span>Estiércol de Mooncalf</h4><p>Mucho más suave que el de dragón. Sirve para plantas más delicadas o con menos resistencia.</p></div>'+
+        '</div>'+
+        '<div class="aside"><b>Lágrimas de centauro</b>No son estiércol, sino una sustancia mágica muy preciada y difícil de conseguir. Se pueden usar en todas las plantas, excepto en las de agua salada. Solo se consiguen ganándose la confianza de un centauro: ni obligándolo ni haciéndolo llorar.</div>' }
+   ],
+   [ { t:'Los calderos', html:
+        '<p class="lead">Con ellos también hacemos fertilizantes, mezclas y otros preparados vegetales. El material del caldero condiciona lo que podemos mezclar.</p>'+
+        '<ul class="l">'+
+          '<li><strong>Caldero de peltre.</strong> Económico y sencillo; para principiantes.</li>'+
+          '<li><strong>Latón.</strong> Resistente y duradero. No tolera bien las plantas muy reactivas.</li>'+
+          '<li><strong>Cobre.</strong> Muy buen conductor del calor, resistente y versátil.</li>'+
+          '<li><strong>Plata.</strong> Se usa con las fases lunares; está vinculado a plantas nocturnas.</li>'+
+          '<li><strong>Oro.</strong> Muy resistente a sustancias corrosivas, pero excesivamente caro.</li>'+
+        '</ul>'+
+        '<div class="aside"><b>Lo más importante</b>Los ropajes de protección, la varita y los tipos de estiércol.</div>' }
+   ]
+  ] },
+  { num:3, title:'Necesidades de las plantas', pages:[
+   [ { t:'Necesidades de una planta', html:
+        '<p class="lead">Cada especie tiene necesidades particulares: según el ejemplar hay que conocer lo básico para que pueda desarrollarse.</p>' },
+     { t:'La luz', html:
+        '<p>Es uno de los elementos principales para el crecimiento. A través de ella las plantas hacen la <strong>fotosíntesis</strong>: transforman la energía luminosa en energía química.</p>'+
+        '<ul class="l">'+
+          '<li><strong>Luz directa.</strong> Algunas necesitan estar expuestas directamente.</li>'+
+          '<li><strong>Mucha luz (no directa).</strong> Gran cantidad de luz, pero de forma indirecta.</li>'+
+          '<li><strong>Oscuridad o sombra.</strong> Se desarrollan mejor sin luz directa.</li>'+
+        '</ul>'+
+        '<div class="aside"><b>Ejemplo</b>El dictamo no necesita luz: se marchita si se expone a ella. Una exposición inadecuada debilita la planta.</div>' }
+   ],
+   [ { t:'La luz y la magia', html:
+        '<p>Podemos obtener la luz necesaria mediante encantamientos. <strong>Lumos Solem</strong> genera una inmensa luz solar, útil para iluminar zonas oscuras o para plantas mágicas, como el lazo del Diablo. Otorga luz solar durante <strong>30 minutos</strong>.</p>'+
+        '<ol class="l">'+
+          '<li>Adoptar una postura firme y segura.</li>'+
+          '<li>Concentrar la energía mágica como si imagináramos una fuente de luz en nosotros.</li>'+
+          '<li>Dirigir la punta de la varita hacia el ejemplar que queremos iluminar.</li>'+
+        '</ol>' },
+     { t:'El agua', html:
+        '<p>Permite transportar nutrientes, mantener los tejidos y favorecer el desarrollo. Hay que cuidar la cantidad: unas plantas la necesitan y otras no.</p>'+
+        '<div class="aside"><b>Aguamenti</b>Hechizo que sirve para hidratar la planta. Ejemplo: el dictamo necesita 2 chorros.</div>' }
+   ],
+   [ { t:'La tierra', html:
+        '<p>Es muy importante, ya que aporta nutrientes. No todos los tipos de tierra son adecuados para todas las especies.</p>' },
+     { t:'El pH de la tierra', html:
+        '<p>El pH del terreno determina su acidez o alcalinidad. Se mide en una escala del 0 al 14 y se conoce con un <strong>detector de pH</strong>.</p>'+
+        '<div class="tiles" style="grid-template-columns:1fr 1fr 1fr">'+
+          '<div class="tile"><h4>Inferior a 7</h4><p>Terreno ácido.</p></div>'+
+          '<div class="tile"><h4>Igual a 7</h4><p>Terreno neutro.</p></div>'+
+          '<div class="tile"><h4>Superior a 7</h4><p>Terreno alcalino.</p></div>'+
+        '</div>'+
+        '<div class="aside"><b>Para recordar</b>Cuidar una planta no es regarla un rato: hay que tener en cuenta la luz, el agua, la tierra y el pH, además de las necesidades de cada especie.</div>' }
+   ],
+   [ { t:'El ciclo de vida de una planta', html:
+        '<p class="lead">El desarrollo se divide en cuatro etapas principales.</p>'+
+        '<div class="tiles" style="grid-template-columns:1fr 1fr">'+
+          '<div class="tile"><h4><span class="rn">I</span>Germinación</h4><p>La semilla se desarrolla y aparecen las primeras raíces.</p></div>'+
+          '<div class="tile"><h4><span class="rn">II</span>Crecimiento</h4><p>Desarrolla tallos, hojas y estructura. Hay que revisar hojas y raíces: si la maceta es pequeña, se trasplanta a otra mayor; si no, podría haber malformaciones o interrumpirse el crecimiento.</p></div>'+
+          '<div class="tile"><h4><span class="rn">III</span>Maduración</h4><p>La planta alcanza un desarrollo suficiente y produce flores y frutos.</p></div>'+
+          '<div class="tile"><h4><span class="rn">IV</span>Recolección</h4><p>Se recogen frutos o partes en el momento adecuado y con las herramientas apropiadas.</p></div>'+
+        '</div>'+
+        '<div class="aside"><b>Cuidado</b>No conviene arrancar partes sin conocer su función y propiedades. Para cortar bien se emplea el <em>Severing Charm</em>, que veremos más adelante.</div>' }
+   ]
+  ] }
+ ] },
+ { name:'Defensa contra las Artes Oscuras', art:'dark', lessons:[
+  { num:1, title:'Introducción a las Artes Oscuras', pages:[
+   [ { t:'La pregunta del día', html:
+        '<div class="qa"><b>¿Qué hace oscuro a un hechizo: el propio hechizo o quien lo lanza?</b>La oscuridad reside en la intención de quien usa la magia. La luz y la oscuridad existen en equilibrio: lo que cuenta es el uso que hacemos de nuestros hechizos.</div>' },
+     { t:'Las cinco categorías del Ministerio de Magia', html:
+        '<ul class="l">'+
+          '<li><strong>Hechizos oscuros.</strong> Buscan dañar o someter a otros.</li>'+
+          '<li><strong>Pociones oscuras.</strong> Preparados con fines perjudiciales.</li>'+
+          '<li><strong>Criaturas oscuras.</strong> Seres vinculados a la oscuridad o que representan un peligro.</li>'+
+          '<li><strong>Artefactos u objetos oscuros.</strong> Contienen magia oscura.</li>'+
+          '<li><strong>Prácticas oscuras.</strong> Procedimientos y rituales de las Artes Oscuras.</li>'+
+        '</ul>' }
+   ],
+   [ { t:'Hechizos de menor a mayor gravedad', html:
+        '<div class="tiles" style="grid-template-columns:1fr">'+
+          '<div class="tile"><h4><span class="rn">I</span>Jinx · Maleficio · Leve</h4><p>Provoca molestias o perjuicios menores.</p></div>'+
+          '<div class="tile"><h4><span class="rn">II</span>Hex · Embrujo · Moderado</h4><p>Puede causar daños físicos o alteraciones.</p></div>'+
+          '<div class="tile"><h4><span class="rn">III</span>Curse · Maldición · Grave</h4><p>Puede provocar sufrimiento, daños permanentes e incluso la muerte.</p></div>'+
+        '</div>' },
+     { t:'Hechizos estudiados', html:
+        '<div class="tiles">'+
+          '<div class="tile big"><h4>Lumos</h4><p><em>Encantamiento de iluminación.</em> Enciende una luz en la punta de la varita. Sirve para iluminar pasadizos, bosques y habitaciones oscuras; revelar puertas, entradas o mensajes ocultos; y repeler a ciertas criaturas sensibles a la luz.</p></div>'+
+          '<div class="tile big"><h4>Nox</h4><p><em>Contraencantamiento de Lumos.</em> Apaga la luz que hemos encendido en la punta de la varita con Lumos.</p></div>'+
+        '</div>' }
+   ]
+  ] }
  ] }
 ];
 
@@ -513,8 +638,8 @@ var BOOK = [
 function roman(n){ var r=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];return r[n]||String(n); }
 var pages = [{ type:'toc', part:0 }, { type:'toc', part:1 }];
 BOOK.forEach(function(s){
-  if ((pages.length+1) % 2 === 0) pages.push({ type:'blank' });
   s.lessons.forEach(function(l,li){
+    if ((pages.length+1) % 2 === 0) pages.push({ type:'blank' });
     l.n = l.num || li+1; l.page = pages.length+1;
     pages.push({ type:'title', s:s, l:l });
     var k = 0;
