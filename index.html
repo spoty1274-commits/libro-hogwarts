@@ -123,6 +123,9 @@ body{
 .title-pg .fit{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
 .pg.blank .pg-in{display:flex;align-items:center;justify-content:center}
 .pg.blank .flo{width:150px;color:var(--rule)}
+.blank-art{display:flex;flex-direction:column;align-items:center;gap:14px}
+.blank-art .medal{width:min(200px,60%);min-width:150px;height:auto;filter:drop-shadow(0 6px 10px rgba(20,40,25,.35))}
+.blank-art p{margin:0;font-family:var(--f-head);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
 
 /* tipografía de página */
 .flo{display:block;height:14px;color:var(--rule)}
@@ -728,7 +731,7 @@ function runText(p, left){ return p.type==='toc' ? 'Hogwarts · Apuntes de clase
 
 function pageHTML(i, side){
   var p = pages[i];
-  if (!p || p.type==='blank') return '<article class="pg '+side+' blank">'+CORNERS+'<div class="pg-in"><svg class="flo" viewBox="0 0 240 16"><use href="#flourish"/></svg></div></article>';
+  if (!p || p.type==='blank') return '<article class="pg '+side+' blank">'+CORNERS+'<div class="pg-in"><div class="blank-art"><svg class="flo" viewBox="0 0 240 16"><use href="#flourish"/></svg>'+SERPENT_MEDAL+'<p>Astucia · Ambición · Excelencia</p><svg class="flo" viewBox="0 0 240 16"><use href="#flourish"/></svg></div></div></article>';
   var body = '', cls = '';
   if (p.type==='toc') {
     cls = ' toc-pg';
