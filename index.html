@@ -76,14 +76,14 @@ ol.l>li{counter-increment:n;padding-left:1.7em}ol.l>li::before{content:counter(n
 .tile{position:relative;padding:.62em .85em .66em;background:rgba(255,255,244,.36);border:.42em solid transparent;border-image:var(--plaque) 14/7px;display:flow-root}
 .tile h4{margin:0 0 .2em;font:1.12em/1.1 var(--sc);font-weight:400;color:var(--acc);display:flex;align-items:center;gap:.42em}
 .tile p{margin:0;font-size:.95em;line-height:1.28}.tile .rn{font:1em/1 var(--cap);color:var(--rub)}.tile .rn::after{content:"."}
-.tile svg.ic{flex:none;width:1.9em;height:1.9em}
+.pil{display:flex;align-items:center;gap:1em}.pi{flex:0 0 5.2em;text-align:center}.pi img{display:block;margin:0 auto}.mini .glow{width:3em;height:3em;right:-1.1em;top:-1.35em}
 .tile img.ti{float:left;margin:0 .7em 0 0}
 .aside,.quote,.cmp,.row,.fig{clear:both}.aside{position:relative;margin:.55em 0 .1em;padding:.5em .9em .55em 1.1em;font:italic 1.03em/1.3 var(--it);color:#3c3a22;background:linear-gradient(90deg,rgba(203,170,84,.34),rgba(203,170,84,.10) 85%,transparent);border-left:.2em solid var(--rub)}
 .aside b{display:block;font:1em/1.15 var(--sc);font-weight:400;color:var(--rub);letter-spacing:.03em}.aside strong{color:var(--rub)}
 .quote{margin:.6em 0 .1em;padding:.55em 1.2em;text-align:center;font:italic 1.14em/1.32 var(--it);color:color-mix(in srgb,var(--acc) 75%,#000);border:solid var(--acc);border-width:1px 0;position:relative;text-wrap:balance}
 .qa{margin:0 0 .5em}.qa b{display:block;font:1.18em/1.2 var(--it);font-style:italic;color:var(--rub)}
 .fig{margin:.3em 0 .5em;text-align:center}.fig svg{display:block;width:100%;height:auto}.cap{font:italic .92em/1.25 var(--it);color:var(--soft);text-align:center;text-wrap:balance}
-.row{display:flex;align-items:center;justify-content:center;gap:1.1em;margin:.3em 0}.row.base{align-items:flex-end}
+.row{display:flex;align-items:center;justify-content:center;gap:1.1em;margin:.3em 0}.row.base{align-items:flex-end}.row>*{flex-shrink:0}.narrow .ancha{font-size:.7em}.narrow .tile{padding-left:.55em;padding-right:.5em}.narrow .tile h4{font-size:1em}.narrow .tile h4 img{width:2em!important}
 img{max-width:100%}.fit img{height:auto;width:auto}
 .fr-r{float:right;margin:0 0 .2em .8em}.fr-l{float:left;margin:0 .9em .2em 0}
 .wandfig{position:relative;display:block;width:fit-content;margin:0 auto}
@@ -94,7 +94,7 @@ img{max-width:100%}.fit img{height:auto;width:auto}
 .formula{display:flex;align-items:center;justify-content:center;gap:.4em;margin:.2em 0 .6em;font-family:var(--cap)}
 .formula .par{font:400 6.6em/.7 var(--tx);color:var(--acc);transform:scaleX(.7)}.formula .nu,.formula .de{display:flex;gap:.8em;justify-content:center;padding:.35em .4em}.formula .nu{border-bottom:2px solid var(--ink)}
 .formula .term{display:flex;flex-direction:column;align-items:center;font-size:1.13em;line-height:1.12}.formula small{font:italic .84em/1.2 var(--it);color:var(--soft)}.formula .op{font-size:1.5em;align-self:center;color:var(--rub)}.formula .z{font-size:2.7em;color:var(--rub);white-space:nowrap}
-.hazard{display:flex;align-items:center;gap:.5em;font:1.2em/1.15 var(--sc);color:var(--rub);margin:0 0 .4em}.hazard svg{width:1.7em;height:1.7em;flex:none}
+.hazard{display:flex;align-items:center;gap:.5em;font:1.2em/1.15 var(--sc);color:var(--rub);margin:0 0 .4em}
 ul.warn{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}ul.warn li::before{background:var(--rub)}
 .cmp{width:100%;border-collapse:collapse;margin:.4em 0;font-size:.95em;line-height:1.2}.cmp td,.cmp th{padding:.2em .5em;border-bottom:1px solid color-mix(in srgb,var(--acc) 40%,transparent);text-align:center}.cmp th{font:1.08em/1.15 var(--sc);color:var(--acc);border-bottom:2px solid var(--acc)}.cmp td:first-child{text-align:left;font-style:italic}
 /* ---- portadilla, indice, guarda ---- */
@@ -150,7 +150,7 @@ ul.warn{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}ul.warn li::before{
 <div class="probe" id="probe" aria-hidden="true"></div>
 <script>
 /* ---------- Ilustraciones ---------- */
-var DIM = {"malvadulce":[389,487],"balanza":[681,512],"calavera":[480,456],"caldero-cobre":[490,447],"circe":[700,610],"esfera":[460,716],"flor":[504,587],"frasco":[486,504],"guantes":[486,480],"jupiter":[400,400],"luna-1":[230,230],"luna-2":[230,230],"luna-3":[230,230],"luna-4":[230,230],"luna-5":[230,230],"mago":[490,924],"mandragora":[364,422],"orejeras":[655,428],"planta":[433,534],"pluma":[792,288],"saturno":[666,350],"sol":[604,604],"telescopio":[567,642],"tierra":[400,400],"varita":[941,358]};
+var DIM = {"sombrero":[680,531],"tetera":[752,493],"armilar":[551,672],"craneo":[688,501],"mandragora-raiz":[492,645],"escudo-plata":[203,256],"escudo-mitad":[203,256],"escudo-verde":[203,256],"busto":[295,369],"ojo":[352,234],"aviso":[264,234],"malvadulce":[389,487],"balanza":[681,512],"caldero-cobre":[490,447],"flor":[504,587],"frasco":[486,504],"guantes":[486,480],"jupiter":[400,400],"luna-1":[230,230],"luna-2":[230,230],"luna-3":[230,230],"luna-4":[230,230],"luna-5":[230,230],"orejeras":[655,428],"planta":[433,534],"pluma":[792,288],"saturno":[666,350],"sol":[604,604],"telescopio":[567,642],"tierra":[400,400],"varita":[941,358]};
 function ig(n, alt, st, cls){ var d = DIM[n]||[1,1]; return '<img width="'+d[0]+'" height="'+d[1]+'" src="img/'+n+'.webp" alt="'+alt+'"'+(cls?' class="'+cls+'"':'')+' style="'+st+'">'; }
 var RAYS = (function(){ var s=''; for (var i=0;i<16;i++){ var a=i*Math.PI/8, r=i%2?31:46; s+='<path d="M'+(50+13*Math.cos(a)).toFixed(1)+' '+(50+13*Math.sin(a)).toFixed(1)+'L'+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)+'"/>'; } return s; })();
 var GLOW = '<svg class="glow" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#halo)"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">'+RAYS+'</g><circle cx="50" cy="50" r="7" fill="#fff6d2" stroke="currentColor" stroke-width="1.5"/></svg>';
@@ -169,9 +169,9 @@ var MARTE_SVG =
   '<g text-anchor="middle" font-family="IM Fell Double Pica SC,Georgia,serif" font-size="29"><text x="193" y="54" fill="#8a2f2a">7 / 10</text><text x="369" y="54" fill="#27506b">4 / 10</text></g></svg>';
 var LEV_LEVIOSO = '<svg viewBox="0 0 200 104" aria-hidden="true" style="display:block;width:100%;height:auto;margin-bottom:.3em"><g stroke="#17261d" stroke-width="1.100" opacity=".6"><path d="M56 92H146M64 96H138M76 100H126"/></g><image href="img/orejeras.webp" x="62" y="22" width="78" height="54"/><g fill="none" stroke="#1a6a47" stroke-width="1.700" stroke-linecap="round"><path d="M44 84V30M38 38L44 28L50 38M158 84V30M152 38L158 28L164 38"/><path d="M62 14H140" stroke-dasharray="2 6"/></g></svg>';
 var LEV_WINGARDIUM = '<svg viewBox="0 0 200 104" aria-hidden="true" style="display:block;width:100%;height:auto;margin-bottom:.3em"><image href="img/varita.webp" x="0" y="66" width="92" height="36"/><circle cx="92" cy="67" r="13" fill="url(#halo)"/><path class="dash" d="M96 62C116 42 88 28 112 20S160 14 186 34" fill="none" stroke="#b0741a" stroke-width="1.700" stroke-linecap="round"/><image href="img/pluma.webp" x="96" y="26" width="98" height="36" transform="rotate(8 145 44)"/></svg>';
-function shield(fill){ return '<svg class="ic" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1.500C15 4 19 5 22.500 5C23 15 20 23 12 27C4 23 1 15 1.500 5C5 5 9 4 12 1.500Z" fill="'+fill+'" stroke="#17261d" stroke-width="1.300"/><path d="M12 4.500C14.500 6.300 17.500 7.300 20 7.500C20 15.500 17.500 21 12 24.300C6.500 21 4 15.500 4 7.500C6.500 7.300 9.500 6.300 12 4.500Z" fill="none" stroke="#17261d" stroke-width=".7"/><path d="M14 6.500L20 13M14 10.500L19 16.500M14 14.500L17.500 19M14 18.500L15.500 21" stroke="#17261d" stroke-width=".7" opacity=".7"/></svg>'; }
-var WARN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L23 21 H1 Z" fill="none" stroke="#8a2f2a" stroke-width="1.800" stroke-linejoin="round"/><path d="M12 9V15" stroke="#8a2f2a" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="18" r="1.200" fill="#8a2f2a"/></svg>';
-var LUNAS = '<div class="row" style="gap:.7em">'+[5,4,3,2,1].map(function(i){ return ig('luna-'+i,'','width:'+(i===3?5:3.7)+'em'); }).join('')+'</div>';
+function shield(n){ return ig('escudo-'+n,'','width:2.35em;flex:none'); }
+var WARN_ICON = ig('aviso','','width:2.7em;flex:none');
+var LUNAS = '<div class="row ancha" style="gap:.7em">'+[5,4,3,2,1].map(function(i){ return ig('luna-'+i,'','width:'+(i===3?5:3.7)+'em'); }).join('')+'</div>';
 var PH = (function(){ var c=['#7c2a2c','#96382d','#ab4d2f','#bd6a35','#c98a3d','#cfa84a','#b7ae52','#7f9a50','#4f8558','#3b7b6c','#35707c','#365f7f','#404f7b','#4a4170','#4d3563'], s='<svg viewBox="0 0 500 74" role="img" aria-label="Escala de pH de 0 a 14"><g font-family="IM Fell English,Georgia,serif" font-size="18" text-anchor="middle" fill="#17261d">';
   c.forEach(function(f,i){ var x=10+i*32; s+='<rect x="'+x+'" y="22" width="32" height="24" fill="'+f+'" fill-opacity=".82" stroke="#17261d" stroke-width="1.200"/><path d="M'+(x+4)+' 43h24M'+(x+4)+' 40h24M'+(x+8)+' 37h20M'+(x+14)+' 34h14" stroke="#17261d" stroke-width=".8" opacity=".55"/><text x="'+(x+16)+'" y="15"'+(i===7?' fill="#8a2f2a" font-size="22"':'')+'>'+i+'</text>'; });
   return s+'</g><g font-family="IM Fell English SC,Georgia,serif" font-size="17" fill="#17261d" text-anchor="middle"><text x="120" y="68">ácido</text><text x="250" y="68">neutro</text><text x="380" y="68">básico</text></g></svg>'; })();
@@ -182,9 +182,9 @@ var FIG = {
  'Astrología': { pre:LUNAS },
  'Más allá de nuestro planeta': { pre:ig('saturno','Grabado de Saturno con sus anillos','width:10em','fr-r') },
  'Qué es el E.M.A.': { post:LUNAS },
- 'Distancia y energía del Sol': { post:'<div class="row" style="gap:1.6em">'+ig('sol','Grabado del Sol con rostro','width:11em')+ig('luna-4','Grabado de Mercurio','width:1.700em')+ig('tierra','Grabado de la Tierra','width:3.4em')+ig('jupiter','','width:2.300em')+'</div><p class="cap">Mercurio recibe la influencia del Sol antes y con más fuerza que la Tierra.</p>' },
+ 'Distancia y energía del Sol': { post:'<div class="row ancha" style="gap:1.6em">'+ig('sol','Grabado del Sol con rostro','width:11em')+ig('luna-4','Grabado de Mercurio','width:1.700em')+ig('tierra','Grabado de la Tierra','width:3.4em')+ig('jupiter','','width:2.300em')+'</div><p class="cap">Mercurio recibe la influencia del Sol antes y con más fuerza que la Tierra.</p>' },
  'Usos del E.M.A.': { post:'<div class="row" style="gap:1.6em">'+ig('luna-3','Grabado de la Luna llena','width:5em')+ig('tierra','Grabado de la Tierra','width:7em')+'</div>' },
- 'Para qué sirve': { post:'<div class="row base">'+ig('varita','Grabado de una varita','width:11em')+ig('frasco','Grabado de un frasco','width:6.5em')+ig('planta','Grabado de una planta en maceta','width:6.500em')+'</div>' },
+ 'Para qué sirve': { post:'<div class="row base ancha" style="gap:1.1em">'+ig('varita','Grabado de una varita','width:11em')+ig('frasco','Grabado de un frasco','width:6.5em')+ig('planta','Grabado de una planta en maceta','width:6.500em')+'</div>' },
  'Herramientas de trabajo': { pre:'<div class="row" style="gap:2em">'+ig('guantes','Grabado de unos guantes de piel de dragón','width:7em')+ig('orejeras','Grabado de unas orejeras protectoras','width:8.6em')+'</div>' },
  'Tipos de abono': { post:'<div class="row">'+ig('frasco','Grabado de un frasco con lágrimas de centauro','width:10em')+'</div>' },
  'La luz': { pre:ig('sol','Grabado del Sol con rostro','width:7.4em','fr-r') },
@@ -195,16 +195,16 @@ var FIG = {
 };
 function titleArt(s, l){
   function pl(n, w, alt, cap, plain){ return ig(n, alt, 'width:'+w+'em', plain?'':'plate')+(cap?'<p class="cap">'+cap+'</p>':''); }
-  if (s.art==='herb') return l.n===1 ? pl('mandragora',14,'Grabado antiguo de una mandrágora','Mandrágora con sus flores y su fruto. Grabado antiguo, siglo XVIII.',1) : l.n===2 ? pl('caldero-cobre',18,'Grabado de un caldero de cobre','',1) : l.n===4 ? pl('malvadulce',15.5,'Grabado de una malvadulce en flor','',1) : pl('flor',14.5,'Grabado de una planta en flor','',1);
-  if (s.art==='dark') return pl('calavera',17,'Grabado antiguo de una calavera entre dos velas','Calavera entre velas, con reloj de arena. Grabado antiguo.');
-  if (s.art==='astro') return l.n===3 ? '<div style="mix-blend-mode:multiply">'+pl('esfera',12.5,'Grabado coloreado de una esfera armilar','La sphère artificielle ou armillaire oblique. N. de Fer, París, 1740.',1)+'</div>' : pl('telescopio',17,'Grabado de un telescopio','',1);
-  if (s.art==='transf') return pl('circe',19,'Grabado antiguo: Circe transforma con su varita a un compañero de Ulises','Circe transforma a los compañeros de Ulises. Antonio Tempesta, 1606.',1);
-  return pl('mago',11,'El Mago, naipe de tarot antiguo','El Mago, naipe de tarot de Jean Dodal, hacia 1700.');
+  if (s.art==='herb') return l.n===1 ? pl('mandragora-raiz',14,'Grabado de una mandrágora que chilla en su maceta','',1) : l.n===2 ? pl('caldero-cobre',18,'Grabado de un caldero de cobre','',1) : l.n===4 ? pl('malvadulce',15.5,'Grabado de una malvadulce en flor','',1) : pl('flor',14.5,'Grabado de una planta en flor','',1);
+  if (s.art==='dark') return pl('craneo',20,'Grabado de una calavera sobre un libro, junto a una vela','',1);
+  if (s.art==='astro') return l.n===3 ? pl('armilar',16,'Grabado de una esfera armilar','',1) : pl('telescopio',17,'Grabado de un telescopio','',1);
+  if (s.art==='transf') return pl('tetera',20,'Grabado de una tetera a medio transformar en ratón','',1);
+  return pl('sombrero',20,'Grabado de un sombrero de mago sobre un libro, con una varita','',1);
 }
-function pillar(svg, title, text){ return '<div class="tile"><h4>'+svg+title+'</h4><p>'+text+'</p></div>'; }
-var IC_MIND = '<svg aria-hidden="true" class="ic" style="width:2.6em;height:2.6em" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9" r="3" fill="currentColor"/><path d="M6.5 18 C8 14 16 14 17.5 18" fill="currentColor"/></svg>';
-var IC_EYE = '<svg aria-hidden="true" class="ic" style="width:2.6em;height:2.6em" viewBox="0 0 24 24"><path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></svg>';
-var IC_WAND = '<svg aria-hidden="true" class="ic" style="width:2.6em;height:2.6em" viewBox="0 0 24 24"><line x1="4" y1="20" x2="17" y2="7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><g fill="#d9a441"><use href="#spark" x="14" y="1" width="9" height="9"/><use href="#spark" x="2" y="6" width="6" height="6"/></g></svg>';
+function pillar(art, title, text){ return '<div class="tile pil"><span class="pi">'+art+'</span><div><h4>'+title+'</h4><p>'+text+'</p></div></div>'; }
+var IC_MIND = ig('busto','Grabado de un busto con los ojos cerrados','width:4em');
+var IC_EYE = ig('ojo','Grabado de un ojo abierto','width:5em');
+var IC_WAND = '<span class="mini">'+wandFig(5)+'</span>';
 
 /* ---------- Contenido ----------
    BOOK > asignaturas > lecciones > pages (cada página agrupa varios temas: { t, html }). */
@@ -214,17 +214,17 @@ var BOOK = [
    [ { t:'Origen de la capacidad mágica', html:
         '<p class="lead">Nadie conoce con total certeza el origen de la capacidad mágica. Sabemos que suele transmitirse de padres a hijos, aunque existen excepciones: no todas las personas nacidas en familias mágicas desarrollan esta capacidad.</p>'+
         '<div class="tiles">'+
-          '<div class="tile"><h4>'+shield('#f4f6ea')+'Squib</h4><p>Nace en una familia de magos y brujas, pero no puede realizar magia. Conserva ciertas capacidades: detectar actividad mágica y usar algunos objetos encantados.</p></div>'+
-          '<div class="tile"><h4>'+shield('#1a6a47')+'Nacido de muggles</h4><p>Hijo de padres no mágicos que sí posee habilidades mágicas. Su poder puede venir de antepasados mágicos de generaciones anteriores.</p></div>'+
+          '<div class="tile"><h4>'+shield('plata')+'Squib</h4><p>Nace en una familia de magos y brujas, pero no puede realizar magia. Conserva ciertas capacidades: detectar actividad mágica y usar algunos objetos encantados.</p></div>'+
+          '<div class="tile"><h4>'+shield('verde')+'Nacido de muggles</h4><p>Hijo de padres no mágicos que sí posee habilidades mágicas. Su poder puede venir de antepasados mágicos de generaciones anteriores.</p></div>'+
         '</div>'+
         '<div class="aside"><b>Se escribe</b>Squib: S-Q-U-I-B.</div>' }
    ],
    [ { t:'Estatus de sangre', html:
         '<p>Es la clasificación antigua y discriminatoria que el mundo mágico hace de las familias, y que todavía se usa en algunas conversaciones y contextos.</p>'+
         '<div class="tiles">'+
-          '<div class="tile"><h4>'+shield('#f4f6ea')+'Sangre pura</h4><p>Brujas y magos sin antepasados muggles en su árbol.</p></div>'+
-          '<div class="tile"><h4>'+shield('url(#gmix)')+'Mestizos</h4><p>Un progenitor mágico y otro no mágico o nacido de muggles.</p></div>'+
-          '<div class="tile"><h4>'+shield('#1a6a47')+'Nacidos de muggles</h4><p>Padres muggles y habilidades mágicas propias.</p></div>'+
+          '<div class="tile"><h4>'+shield('plata')+'Sangre pura</h4><p>Brujas y magos sin antepasados muggles en su árbol.</p></div>'+
+          '<div class="tile"><h4>'+shield('mitad')+'Mestizos</h4><p>Un progenitor mágico y otro no mágico o nacido de muggles.</p></div>'+
+          '<div class="tile"><h4>'+shield('verde')+'Nacidos de muggles</h4><p>Padres muggles y habilidades mágicas propias.</p></div>'+
         '</div>'+
         '<div class="quote">Ningún estatus de sangre hace que una persona sea superior a otra: la capacidad mágica no determina el valor de una bruja o un mago.</div>' }
    ],
@@ -376,7 +376,7 @@ var BOOK = [
   { num:1, title:'Introducción, Fórmula y Peligros de la Transfiguración', pages:[
    [ { t:'Qué es la Transfiguración', html:
         '<p class="lead">La Transfiguración es la rama de la magia que altera la estructura interna y molecular de una entidad, modificando su naturaleza para convertirla en otra distinta.</p>'+
-        '<figure class="fig"><div class="row"><img src="img/raton.webp" width="640" height="320" alt="Grabado antiguo de dos ratones domésticos" style="width:15em"><svg viewBox="0 0 60 40" style="width:4em" aria-hidden="true"><path class="dash" d="M4 26C18 8 38 8 52 20" fill="none" stroke="#8a2f2a" stroke-width="2.200" stroke-linecap="round"/><path d="M43 12L54 22L40 27" fill="none" stroke="#8a2f2a" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="img/copa.webp" width="397" height="550" alt="Grabado de una copa de oro" style="width:8em"></div><figcaption class="cap">Alteración de la estructura molecular: un ratón se convierte en una copa. Lámina de The Naturalist\'s Library (Jardine).</figcaption></figure>' }
+        '<figure class="fig"><div class="row"><img src="img/raton-campo.webp" width="756" height="332" alt="Grabado de un ratón" style="flex:5.2 1 0;min-width:0"><svg viewBox="0 0 60 40" style="flex:1.3 1 0;min-width:0;width:auto" aria-hidden="true"><path class="dash" d="M4 26C18 8 38 8 52 20" fill="none" stroke="#8a2f2a" stroke-width="2.200" stroke-linecap="round"/><path d="M43 12L54 22L40 27" fill="none" stroke="#8a2f2a" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="img/copa.webp" width="397" height="550" alt="Grabado de una copa de oro" style="flex:3.2 1 0;min-width:0"></div><figcaption class="cap">Alteración de la estructura molecular: un ratón se convierte en una copa.</figcaption></figure>' }
    ],
    [ { t:'Los tres pilares', html:
         '<div class="tiles" style="grid-template-columns:1fr">'+
@@ -535,7 +535,7 @@ var BOOK = [
    [ { t:'Dos ejemplares mágicos', html:
         '<div class="tiles">'+
         '<div class="tile"><img src="img/narciso.webp" width="413" height="557" alt="Grabado de narcisos trompeteros en una maceta" style="display:block;margin:0 auto .5em;height:13em"><h4>Narciso trompetero</h4><p>Suena como una trompeta. No sirve para pociones ni tiene una función destacable: es <strong>ornamental</strong>, pero mágico por su sonido propio.</p></div>'+
-        '<div class="tile"><img src="img/mandragora.webp" width="364" height="422" alt="Grabado antiguo de una mandrágora" style="display:block;margin:0 auto .5em;height:13em"><h4>Mandrágora</h4><p>Es mágica por su comportamiento: cuando la arrancamos chilla con tanta fuerza que puede provocarnos un <strong>desmayo</strong>.</p></div>'+
+        '<div class="tile"><img src="img/mandragora-raiz.webp" width="492" height="645" alt="Grabado de una mandrágora que chilla" style="display:block;margin:0 auto .5em;height:13em"><h4>Mandrágora</h4><p>Es mágica por su comportamiento: cuando la arrancamos chilla con tanta fuerza que puede provocarnos un <strong>desmayo</strong>.</p></div>'+
         '</div>'+
         '<div class="aside"><b>¿Planta o criatura?</b>Es el eterno debate sobre la mandrágora. El Ministerio siempre la ha catalogado como ejemplar botánico.</div>' }
    ],
@@ -794,7 +794,12 @@ var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = set
 (function(){ var m = document.getElementById('motes'); for (var i=0;i<12;i++){ var s = document.createElement('i'); s.style.cssText = 'left:'+Math.random()*100+'%;animation-duration:'+(18+Math.random()*18)+'s;animation-delay:'+(-Math.random()*30)+'s'; m.appendChild(s); } })();
 setCalm(); measure(); pos = fromHash(); show(pos, true);
 if (document.fonts && document.fonts.ready) Promise.all(['IM Fell Double Pica SC','IM Fell English SC','IM Fell English','EB Garamond'].map(function(f){ return document.fonts.load('17px "'+f+'"').catch(function(){}); })).then(function(){ cache = {}; settle(); show(pos, true); });
-window.addEventListener('load', function(){ setTimeout(function(){ (document.documentElement.innerHTML.match(/img\/[\w-]+\.webp/g)||[]).filter(function(x,i,a){ return a.indexOf(x)===i; }).forEach(function(s){ new Image().src = s; }); }, 800); });
+var keep = [];
+function fresh(){ if (busy) { setTimeout(fresh, 300); return; } cache = {}; show(pos, true); }
+window.addEventListener('load', function(){
+  var l = (document.documentElement.innerHTML.match(/img\/[\w-]+\.webp/g)||[]).concat(Object.keys(DIM).map(function(n){ return 'img/'+n+'.webp'; })).filter(function(x,i,a){ return a.indexOf(x)===i; });
+  Promise.all(l.map(function(s){ return new Promise(function(ok){ var m = new Image(); m.onload = m.onerror = ok; m.src = s; keep.push(m); }); })).then(fresh);
+});
 </script>
 </body>
 </html>
