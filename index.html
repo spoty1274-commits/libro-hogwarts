@@ -602,48 +602,61 @@ var BOOK = [
    ]
   ] },
   { num:3, title:'Necesidades de las plantas', pages:[
-   [ { t:'Necesidades de una planta', html:
-        '<p class="lead">Cada especie tiene necesidades particulares: según el ejemplar hay que conocer lo básico para que pueda desarrollarse.</p>' },
-     { t:'La luz', html:
-        '<p>Es uno de los elementos principales para el crecimiento. A través de ella las plantas hacen la <strong>fotosíntesis</strong>: transforman la energía luminosa en energía química.</p>'+
+   [ { t:'La luz', html:
+        '<p class="lead">No todas las plantas necesitan la misma cantidad de luz ni de agua: cada especie tiene sus necesidades. A través de la luz hacen la <strong>fotosíntesis</strong>.</p>'+
         '<ul class="l">'+
-          '<li><strong>Luz directa.</strong> Algunas necesitan estar expuestas directamente.</li>'+
-          '<li><strong>Mucha luz (no directa).</strong> Gran cantidad de luz, pero de forma indirecta.</li>'+
-          '<li><strong>Oscuridad o sombra.</strong> Se desarrollan mejor sin luz directa.</li>'+
+          '<li><strong>Luz directa.</strong> La gran mayoría de las plantas mágicas necesita luz solar, aunque no todas.</li>'+
+          '<li><strong>Luz suave.</strong> Una planta delicada puede preferir la luz del atardecer a la del mediodía.</li>'+
+          '<li><strong>Sombra.</strong> Algunas viven mejor sin sol, como el díctamo, la primera con la que practicaremos.</li>'+
         '</ul>'+
-        '<div class="aside"><b>Ejemplo</b>El dictamo no necesita luz: se marchita si se expone a ella. Una exposición inadecuada debilita la planta.</div>' }
+        '<div class="aside"><b>Ejemplo</b>El aloe vera, muy conocido en el mundo muggle: al sol de mediodía en pleno verano se le queman las hojas. Prefiere algo de sombra y un riego suave.</div>' }
    ],
    [ { t:'La luz y la magia', html:
-        '<p>Podemos obtener la luz necesaria mediante encantamientos. <strong>Lumos Solem</strong> genera una inmensa luz solar, útil para iluminar zonas oscuras o para plantas mágicas, como el lazo del Diablo. Otorga luz solar durante <strong>30 minutos</strong>.</p>'+
+        '<p>En un espacio cerrado, donde no llega el sol, usamos <strong>Lumos Solem</strong>, que aporta luz solar: crea un punto de luz que ilumina toda la maceta. También sirve en el exterior, por ejemplo para el lazo del Diablo. Dura <strong>30 minutos</strong>.</p>'+
         '<ol class="l">'+
           '<li>Adoptar una postura firme y segura.</li>'+
           '<li>Concentrar la energía mágica como si imagináramos una fuente de luz en nosotros.</li>'+
-          '<li>Dirigir la punta de la varita hacia el ejemplar que queremos iluminar.</li>'+
+          '<li>Dirigir la punta de la varita hacia la planta.</li>'+
         '</ol>' },
      { t:'El agua', html:
-        '<p>Permite transportar nutrientes, mantener los tejidos y favorecer el desarrollo. Hay que cuidar la cantidad: unas plantas la necesitan y otras no.</p>'+
-        '<div class="aside"><b>Aguamenti</b>Hechizo que sirve para hidratar la planta. Ejemplo: el dictamo necesita 2 chorros.</div>' }
+        '<p><strong>Aguamenti</strong> hace brotar un chorrito de agua limpia. Es para las plantas: no se recomienda beberla.</p>'+
+        '<ul class="l">'+
+          '<li><strong>Regar de más es tan malo como no regar:</strong> las raíces se pudren y la planta se ahoga.</li>'+
+          '<li>Las suculentas y los cactus absorben mucha agua y aguantan mucho sin riego.</li>'+
+          '<li>Las macetas con <strong>agujeros</strong> evitan que las raíces se pudran.</li>'+
+        '</ul>'+
+        '<div class="aside"><b>Díctamo</b>Dos chorritos de agua, no más, y nada de luz solar.</div>' }
    ],
    [ { t:'La tierra', html:
-        '<p>Es muy importante, ya que aporta nutrientes. No todos los tipos de tierra son adecuados para todas las especies.</p>' },
+        '<p>El suelo cambia la forma en que se escurre el agua. El <strong>arenoso</strong> la deja pasar muy rápido; el <strong>arcilloso</strong> apenas la deja filtrar. La mezcla de <strong>arena, limo y arcilla</strong> sirve para muchísimos cultivos: retiene más agua y aprovecha mejor los nutrientes.</p>'+
+        '<div class="aside"><b>Truco</b>Antes de regar, mete el dedo (con guante) en la tierra hasta la raíz para saber cuánta humedad tiene.</div>' },
      { t:'El pH de la tierra', html:
-        '<p>El pH del terreno determina su acidez o alcalinidad. Se mide en una escala del 0 al 14 y se conoce con un <strong>detector de pH</strong>.</p>'+
+        '<p>El pH indica la acidez del suelo en una escala hasta 14 y se conoce con un <strong>detector de pH</strong>.</p>'+
         '<div class="tiles" style="grid-template-columns:1fr 1fr 1fr">'+
-          '<div class="tile"><h4>Inferior a 7</h4><p>Terreno ácido.</p></div>'+
-          '<div class="tile"><h4>Igual a 7</h4><p>Terreno neutro.</p></div>'+
-          '<div class="tile"><h4>Superior a 7</h4><p>Terreno alcalino.</p></div>'+
+          '<div class="tile"><h4>Menos de 7</h4><p>Terreno ácido.</p></div>'+
+          '<div class="tile"><h4>7</h4><p>Neutro.</p></div>'+
+          '<div class="tile"><h4>Más de 7</h4><p>Básico o alcalino.</p></div>'+
         '</div>'+
-        '<div class="aside"><b>Para recordar</b>Cuidar una planta no es regarla un rato: hay que tener en cuenta la luz, el agua, la tierra y el pH, además de las necesidades de cada especie.</div>' }
+        '<p>La mayoría prefiere un suelo ligeramente ácido o neutro, por eso les sienta bien un fertilizante con ácidos.</p>' }
    ],
-   [ { t:'El ciclo de vida de una planta', html:
-        '<p class="lead">El desarrollo se divide en cuatro etapas principales.</p>'+
-        '<div class="tiles" style="grid-template-columns:1fr 1fr">'+
-          '<div class="tile"><h4><span class="rn">I</span>Germinación</h4><p>La semilla se desarrolla y aparecen las primeras raíces.</p></div>'+
-          '<div class="tile"><h4><span class="rn">II</span>Crecimiento</h4><p>Desarrolla tallos, hojas y estructura. Hay que revisar hojas y raíces: si la maceta es pequeña, se trasplanta a otra mayor; si no, podría haber malformaciones o interrumpirse el crecimiento.</p></div>'+
-          '<div class="tile"><h4><span class="rn">III</span>Maduración</h4><p>La planta alcanza un desarrollo suficiente y produce flores y frutos.</p></div>'+
-          '<div class="tile"><h4><span class="rn">IV</span>Recolección</h4><p>Se recogen frutos o partes en el momento adecuado y con las herramientas apropiadas.</p></div>'+
-        '</div>'+
-        '<div class="aside"><b>Cuidado</b>No conviene arrancar partes sin conocer su función y propiedades. Para cortar bien se emplea el <em>Severing Charm</em>, que veremos más adelante.</div>' }
+   [ { t:'El ciclo vital de la planta', html:
+        '<p class="lead">No es «semilla, crecimiento y marchitarse»: tiene tres etapas.</p>'+
+        '<div class="tiles" style="grid-template-columns:1fr">'+
+          '<div class="tile"><h4><span class="rn">I</span>Crecimiento</h4><p>La semilla germina, sale el brote, forma raíces, tallo y hojas, y la planta madura.</p></div>'+
+          '<div class="tile"><h4><span class="rn">II</span>Trasplante</h4><p>Cuando las raíces llenan la maceta. Se empieza en una pequeña y se cambia según crece. Después pueden cambiar sus necesidades: algunas carnívoras piden el doble de alimento y otras plantas, hasta dos tercios menos.</p></div>'+
+          '<div class="tile"><h4><span class="rn">III</span>Recolección</h4><p>Se recoge una parte, como una flor o una hoja, sin arrancar la planta entera.</p></div>'+
+        '</div>' }
+   ],
+   [ { t:'Cómo recolectar', html:
+        '<ul class="l">'+
+          '<li>Según la planta sirven las raíces, las hojas o los pétalos.</li>'+
+          '<li>Para coger raíz se puede hacer un pequeño hueco, sin matar la planta.</li>'+
+          '<li>Un tallo puesto en agua echa en unos días una raíz nueva.</li>'+
+          '<li>La <strong>tentácula</strong> suele sacarse entera y con cuidado; antes conviene guardar alguna semilla.</li>'+
+        '</ul>' },
+     { t:'Paciencia y cariño', html:
+        '<p>Si una planta está marchita, no le eches más agua sin saber qué le pasa. Si tiene remedio se trata; si es muy importante, con lágrimas de centauro.</p>'+
+        '<div class="aside"><b>¿Cantar a las plantas?</b>Muchos herbólogos creen que ayuda: las rosas prefieren canciones románticas y los árboles, himnos o sinfonías. Lo importante es la constancia y el cuidado.</div>' }
    ]
   ] }
  ] },
