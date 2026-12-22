@@ -150,7 +150,7 @@ ul.warn{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}ul.warn li::before{
 <div class="probe" id="probe" aria-hidden="true"></div>
 <script>
 /* ---------- Ilustraciones ---------- */
-var DIM = {"balanza":[681,512],"calavera":[480,456],"caldero-cobre":[490,447],"circe":[700,610],"esfera":[460,716],"flor":[504,587],"frasco":[486,504],"guantes":[486,480],"jupiter":[400,400],"luna-1":[230,230],"luna-2":[230,230],"luna-3":[230,230],"luna-4":[230,230],"luna-5":[230,230],"mago":[490,924],"mandragora":[364,422],"orejeras":[655,428],"planta":[433,534],"pluma":[792,288],"saturno":[666,350],"sol":[604,604],"telescopio":[567,642],"tierra":[400,400],"varita":[941,358]};
+var DIM = {"malvadulce":[389,487],"balanza":[681,512],"calavera":[480,456],"caldero-cobre":[490,447],"circe":[700,610],"esfera":[460,716],"flor":[504,587],"frasco":[486,504],"guantes":[486,480],"jupiter":[400,400],"luna-1":[230,230],"luna-2":[230,230],"luna-3":[230,230],"luna-4":[230,230],"luna-5":[230,230],"mago":[490,924],"mandragora":[364,422],"orejeras":[655,428],"planta":[433,534],"pluma":[792,288],"saturno":[666,350],"sol":[604,604],"telescopio":[567,642],"tierra":[400,400],"varita":[941,358]};
 function ig(n, alt, st, cls){ var d = DIM[n]||[1,1]; return '<img width="'+d[0]+'" height="'+d[1]+'" src="img/'+n+'.webp" alt="'+alt+'"'+(cls?' class="'+cls+'"':'')+' style="'+st+'">'; }
 var RAYS = (function(){ var s=''; for (var i=0;i<16;i++){ var a=i*Math.PI/8, r=i%2?31:46; s+='<path d="M'+(50+13*Math.cos(a)).toFixed(1)+' '+(50+13*Math.sin(a)).toFixed(1)+'L'+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)+'"/>'; } return s; })();
 var GLOW = '<svg class="glow" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#halo)"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">'+RAYS+'</g><circle cx="50" cy="50" r="7" fill="#fff6d2" stroke="currentColor" stroke-width="1.5"/></svg>';
@@ -195,7 +195,7 @@ var FIG = {
 };
 function titleArt(s, l){
   function pl(n, w, alt, cap, plain){ return ig(n, alt, 'width:'+w+'em', plain?'':'plate')+(cap?'<p class="cap">'+cap+'</p>':''); }
-  if (s.art==='herb') return l.n===1 ? pl('mandragora',14,'Grabado antiguo de una mandrágora','Mandrágora con sus flores y su fruto. Grabado antiguo, siglo XVIII.',1) : l.n===2 ? pl('caldero-cobre',18,'Grabado de un caldero de cobre','',1) : pl('flor',14.5,'Grabado de una planta en flor','',1);
+  if (s.art==='herb') return l.n===1 ? pl('mandragora',14,'Grabado antiguo de una mandrágora','Mandrágora con sus flores y su fruto. Grabado antiguo, siglo XVIII.',1) : l.n===2 ? pl('caldero-cobre',18,'Grabado de un caldero de cobre','',1) : l.n===4 ? pl('malvadulce',15.5,'Grabado de una malvadulce en flor','',1) : pl('flor',14.5,'Grabado de una planta en flor','',1);
   if (s.art==='dark') return pl('calavera',17,'Grabado antiguo de una calavera entre dos velas','Calavera entre velas, con reloj de arena. Grabado antiguo.');
   if (s.art==='astro') return l.n===3 ? '<div style="mix-blend-mode:multiply">'+pl('esfera',12.5,'Grabado coloreado de una esfera armilar','La sphère artificielle ou armillaire oblique. N. de Fer, París, 1740.',1)+'</div>' : pl('telescopio',17,'Grabado de un telescopio','',1);
   if (s.art==='transf') return pl('circe',19,'Grabado antiguo: Circe transforma con su varita a un compañero de Ulises','Circe transforma a los compañeros de Ulises. Antonio Tempesta, 1606.',1);
@@ -476,7 +476,7 @@ var BOOK = [
         '<div class="aside"><b>Malvadulce</b>Será una de las próximas plantas que aprenderemos a sembrar: habrá que comprar la semilla. Antes practicaremos con el díctamo.</div>' }
    ],
    [ { t:'La luz y la magia', html:
-        '<p>En un espacio cerrado, donde no llega el sol, usamos <strong>Lumos Solem</strong>, que aporta luz solar: crea un punto de luz que ilumina toda la maceta. También sirve en el exterior, por ejemplo para el lazo del Diablo. Dura <strong>30 minutos</strong>.</p>'+
+        '<p>En un espacio cerrado, donde no llega el sol, usamos <strong>Lumos Solem</strong>, que aporta luz solar: crea un punto de luz que ilumina toda la maceta. También sirve en el exterior, por ejemplo para el lazo del Diablo. Dura <strong>20 minutos</strong>.</p>'+
         '<ol class="l">'+
           '<li>Adoptar una postura firme y segura.</li>'+
           '<li>Concentrar la energía mágica como si imagináramos una fuente de luz en nosotros.</li>'+
@@ -521,6 +521,73 @@ var BOOK = [
      { t:'Paciencia y cariño', html:
         '<p>Si una planta está marchita, no le eches más agua sin saber qué le pasa. Si tiene remedio se trata; si es muy importante, con lágrimas de centauro.</p>'+
         '<div class="aside"><b>¿Cantar a las plantas?</b>Muchos herbólogos creen que ayuda: las rosas prefieren canciones románticas y los árboles, himnos o sinfonías. Lo importante es la constancia y el cuidado.</div>' }
+   ]
+  ] },
+  { num:4, title:'Plantas mágicas y no mágicas', pages:[
+   [ { t:'Qué hace mágica a una planta', html:
+        '<p class="lead">Una planta no es mágica solo porque se use en pociones o tenga propiedades medicinales. Para considerarla un ejemplar mágico debe cumplir <strong>al menos una</strong> de estas condiciones.</p>'+
+        '<div class="tiles" style="grid-template-columns:1fr">'+
+        '<div class="tile"><h4><span class="rn">I</span>Comportamiento extraño</h4><p>Se mueve de forma poco natural, crece extraordinariamente rápido, se alimenta de algo poco común o actúa como si tuviera conciencia o percibiera su entorno.</p></div>'+
+        '<div class="tile"><h4><span class="rn">II</span>Habilidades únicas</h4><p>Unas veces nos las concede a nosotros, como volvernos invisibles o cambiar de apariencia. Otras son suyas: desafiar la gravedad, reproducirse de formas poco comunes o emitir sonidos.</p></div>'+
+        '</div>'+
+        '<div class="aside"><b>Para recordar</b>Medicinal no significa mágica: lo que cuenta es cómo se comporta o qué habilidad tiene.</div>' }
+   ],
+   [ { t:'Dos ejemplares mágicos', html:
+        '<div class="tiles">'+
+        '<div class="tile"><img src="img/narciso.webp" width="413" height="557" alt="Grabado de narcisos trompeteros en una maceta" style="display:block;margin:0 auto .5em;height:13em"><h4>Narciso trompetero</h4><p>Suena como una trompeta. No sirve para pociones ni tiene una función destacable: es <strong>ornamental</strong>, pero mágico por su sonido propio.</p></div>'+
+        '<div class="tile"><img src="img/mandragora.webp" width="364" height="422" alt="Grabado antiguo de una mandrágora" style="display:block;margin:0 auto .5em;height:13em"><h4>Mandrágora</h4><p>Es mágica por su comportamiento: cuando la arrancamos chilla con tanta fuerza que puede provocarnos un <strong>desmayo</strong>.</p></div>'+
+        '</div>'+
+        '<div class="aside"><b>¿Planta o criatura?</b>Es el eterno debate sobre la mandrágora. El Ministerio siempre la ha catalogado como ejemplar botánico.</div>' }
+   ],
+   [ { t:'Plantas no mágicas', html:
+        '<p class="lead">También tienen un lugar fundamental en nuestro mundo. Los muggles aprovechan sus propiedades naturales en infusiones y remedios tradicionales; nosotros las incorporamos a pociones y otros procedimientos, donde la magia puede potenciarlas.</p>'+
+        '<table class="cmp"><thead><tr><th></th><th>Mágicas</th><th>No mágicas</th></tr></thead><tbody>'+
+        '<tr><td>Carácter</td><td>Impredecibles</td><td>Más estables</td></tr>'+
+        '<tr><td>En una poción</td><td>Posibles explosiones o cambios bruscos de temperatura</td><td>Menos reacciones inesperadas</td></tr>'+
+        '<tr><td>Cuándo se usan</td><td>Hay pociones que las exigen</td><td>Como alternativa, si cumplen la misma función</td></tr>'+
+        '<tr><td>Ejemplos</td><td>Díctamo, mandrágora, malvadulce, hiedra reptante</td><td>Rosa, lechuga, tomillo</td></tr>'+
+        '</tbody></table>'+
+        '<div class="aside"><b>Ensayo y error</b>Con una combinación nueva de plantas mágicas no sabemos qué va a suceder, a no ser que alguien la haya probado antes.</div>' }
+   ],
+   [ { t:'La rosa', html:
+        '<img class="fr-r" src="img/rosa.webp" width="356" height="595" alt="Grabado de una rosa con su tallo, hojas y espinas" style="width:9.4em">'+
+        '<p class="lead">Es uno de los mejores ejemplos de planta no mágica con mucha utilidad.</p>'+
+        '<ul class="l">'+
+        '<li><strong>Cultivo.</strong> Es un arbusto: hay que contar con su anchura y el espacio que necesita.</li>'+
+        '<li><strong>Variedades.</strong> Hay muchísimos colores y aromas. Algunas interactúan bien con la magia, pero siguen siendo no mágicas.</li>'+
+        '<li><strong>Usos.</strong> Perfumes, aceites esenciales, agua de rosas, tinta y colorante.</li>'+
+        '<li><strong>Salud.</strong> Alivia un poco la tos y algunas molestias respiratorias, y se dice que ayuda a regular el intestino.</li>'+
+        '<li><strong>Cada parte cuenta.</strong> El efecto depende de si usamos la flor, el tallo o las espinas, de cómo los preparamos y de con qué los mezclamos.</li>'+
+        '</ul>'+
+        '<div class="aside"><b>Al manipular un rosal</b>Guantes de piel de dragón, para protegernos de sus espinas.</div>' }
+   ],
+   [ { t:'¿Tienen conciencia las plantas?', html:
+        '<p>El debate sobre los ejemplares mágicos sigue abierto. La Herbología no niega ninguna de las dos posturas, y ambas conviven.</p>'+
+        '<div class="row base"><img src="img/sauce.webp" width="636" height="567" alt="Grabado de un sauce boxeador" style="width:56%"><img src="img/col.webp" width="514" height="428" alt="Grabado de una col china mordedora" style="width:33%"></div>'+
+        '<p class="cap">El sauce boxeador y la col china mordedora</p>'+
+        '<div class="tiles">'+
+        '<div class="tile"><h4>Sí la tienen</h4><p>Perciben su entorno y reaccionan. El sauce boxeador golpea a quien se acerca, y la mandrágora sentiría miedo cuando la arrancan de su hábitat.</p></div>'+
+        '<div class="tile"><h4>No la tienen</h4><p>Son reacciones naturales o mecanismos de defensa ante estímulos externos, como los de una planta carnívora.</p></div>'+
+        '</div>' }
+   ],
+   [ { t:'La malvadulce', html:
+        '<img class="fr-r" src="img/malvadulce.webp" width="389" height="487" alt="Grabado de una malvadulce en flor" style="width:9em">'+
+        '<p class="lead">Es un arbusto mágico y aromático que se encuentra por el bosque. Lo más interesante está en sus <strong>hojas</strong>: permiten activar los mecanismos de runas antiguas de las Pruebas de Merlín.</p>'+
+        '<p>También puede usarse en pociones, aunque no es lo habitual. Es un buen ejemplo de habilidad única: su utilidad está en esa propiedad, no en su aspecto.</p>' },
+     { t:'Las Pruebas de Merlín', html:
+        '<img class="fr-l" src="img/runa.webp" width="476" height="509" alt="Grabado de una piedra con runas antiguas" style="width:7.6em">'+
+        '<p>Son una serie de pruebas que miden la <strong>inteligencia</strong>, la <strong>habilidad</strong> y el <strong>ingenio</strong> de magos y brujas.</p>'+
+        '<p>Reúnen elementos de la naturaleza y distintos aspectos de la magia, y al superarlas revelan un secreto.</p>' }
+   ],
+   [ { t:'Cómo cultivar la malvadulce', html:
+        '<div class="tiles" style="grid-template-columns:1fr">'+
+        '<div class="tile"><h4><span class="rn">I</span>Luz</h4><p>Un espacio bien iluminado: no es una planta de oscuridad. Funciona muy bien con <strong>Lumos Solem</strong>.</p></div>'+
+        '<div class="tile"><h4><span class="rn">II</span>Suelo</h4><p>Un sustrato adecuado y una tierra con <strong>buen drenaje</strong>.</p></div>'+
+        '<div class="tile"><h4><span class="rn">III</span>Riego</h4><p>Tierra húmeda, sin exceso de agua ni charcos.</p></div>'+
+        '</div>'+
+        '<div class="quote">Dos Lumos Solem y dos riegos</div>'+
+        '<div class="fig"><svg viewBox="0 0 500 104" role="img" aria-label="Primer Lumos Solem al empezar, segundo a los 20 minutos y madura entre los 25 y los 30"><circle cx="50" cy="38" r="34" fill="url(#halo)"/><circle cx="318" cy="38" r="34" fill="url(#halo)"/><path d="M50 60H470" stroke="#17261d" stroke-width="2"/><path d="M50 60H318" stroke="#c98a1c" stroke-width="7" opacity=".55"/><path d="M318 60H470" stroke="#c98a1c" stroke-width="7" opacity=".35"/><image href="img/sol.webp" x="28" y="4" width="44" height="44"/><image href="img/sol.webp" x="296" y="4" width="44" height="44"/><image href="img/malvadulce.webp" x="408" y="0" width="46" height="54"/><path d="M50 53V67M318 53V67M398 53V67M470 53V67" stroke="#17261d" stroke-width="2"/><g font-family="IM Fell English SC,Georgia,serif" font-size="18" fill="#17261d" text-anchor="middle"><text x="54" y="84">Inicio</text><text x="318" y="84">20 min</text><text x="434" y="84">25–30 min</text></g><g font-family="IM Fell English,Georgia,serif" font-style="italic" font-size="16.500" fill="#4a5b4c" text-anchor="middle"><text x="68" y="102">primer Lumos Solem</text><text x="310" y="101">segundo Lumos Solem</text><text x="434" y="101">madura</text></g></svg></div>'+
+        '<p>Tarda más en crecer que el díctamo y un solo hechizo no basta, porque dura 20 minutos. Los dos <strong>no se lanzan a la vez</strong>: el segundo, cuando la luz del primero empieza a debilitarse.</p>' }
    ]
   ] }
  ] },
