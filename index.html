@@ -101,6 +101,7 @@ ul.warn{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}ul.warn li::before{
 .tl{list-style:none;margin:.7em 0 .6em;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 .7em;text-align:center}.tl li{position:relative;padding-top:1.15em}.tl li::before{content:'';position:absolute;top:.38em;left:-.35em;right:-.35em;border-top:2px solid color-mix(in srgb,var(--acc) 55%,transparent)}.tl li:first-child::before{left:50%}.tl li:last-child::before{right:50%}.tl li::after{content:'';position:absolute;top:.06em;left:50%;width:.56em;height:.56em;background:var(--rub);transform:translateX(-50%) rotate(45deg);outline:3px solid #ece9d2}
 .tl b{display:block;font:1.5em/1.1 var(--sc);font-weight:400;color:var(--acc)}.tl span{display:block;font-size:.93em;line-height:1.22}
 .cinco{list-style:none;margin:1em 0 .6em;padding:0;display:flex;justify-content:space-between;align-items:flex-end;gap:.4em;text-align:center;font:1em/1.1 var(--sc);color:var(--acc)}.cinco li{flex:none}.cinco img{display:block;margin:0 auto .3em;max-width:100%;object-fit:contain}.narrow .cinco{font-size:.82em;flex-wrap:wrap;justify-content:center;gap:.7em .6em}.narrow .cinco li{flex:0 0 30%}
+.tiles.dosc{grid-template-columns:1fr 1fr}.cambio{display:flex;align-items:center;justify-content:center;gap:.35em;min-height:5.6em}.cambio img{display:block;flex:none}.cambio svg{width:1.9em;flex:none}.nota{font-size:.92em}.tiles.cuatro{grid-template-columns:1fr 1fr}.cuatro .pil{gap:.6em}.cuatro .pi{font-size:.84em}.narrow .tiles.cuatro{grid-template-columns:1fr}.narrow .cuatro .pil{gap:1em}.narrow .cuatro .pi{font-size:1em}.narrow .cambio{font-size:.74em}
 /* ---- portadilla, indice, guarda ---- */
 .title .fit{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center}
 .title h2{font:3.35em/.95 var(--cap);font-weight:400;margin:0;color:var(--acc);text-wrap:balance}.title h2.lg{font-size:2.6em}
@@ -157,7 +158,7 @@ ul.warn{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}ul.warn li::before{
 <div class="probe" id="probe" aria-hidden="true"></div>
 <script>
 /* ---------- Ilustraciones ---------- */
-var DIM = {"tomo":[575,619],"comida":[777,302],"filtro":[434,585],"ramo":[439,491],"pensadero":[600,654],"estatuto":[660,699],"hoguera":[819,729],"lupa":[722,609],"casa":[797,798],"duelo":[621,522],"bowtruckle":[741,544],"diablillo":[540,590],"sombrero":[680,531],"tetera":[752,493],"armilar":[551,672],"craneo":[688,501],"mandragora-raiz":[492,645],"escudo-plata":[203,256],"escudo-mitad":[203,256],"escudo-verde":[203,256],"busto":[295,369],"ojo":[352,234],"aviso":[264,234],"malvadulce":[389,487],"balanza":[681,512],"caldero-cobre":[490,447],"flor":[504,587],"frasco":[486,504],"guantes":[486,480],"jupiter":[400,400],"luna-1":[230,230],"luna-2":[230,230],"luna-3":[230,230],"luna-4":[230,230],"luna-5":[230,230],"orejeras":[655,428],"planta":[433,534],"pluma":[792,288],"saturno":[666,350],"sol":[604,604],"telescopio":[567,642],"tierra":[400,400],"varita":[941,358]};
+var DIM = {"tijeras":[591,657],"cerilla":[223,393],"aguja":[291,401],"erizo":[386,230],"alfiletero":[629,601],"tomo":[575,619],"comida":[777,302],"filtro":[434,585],"ramo":[439,491],"pensadero":[600,654],"estatuto":[660,699],"hoguera":[819,729],"lupa":[722,609],"casa":[797,798],"duelo":[621,522],"bowtruckle":[741,544],"diablillo":[540,590],"sombrero":[680,531],"tetera":[752,493],"armilar":[551,672],"craneo":[688,501],"mandragora-raiz":[492,645],"escudo-plata":[203,256],"escudo-mitad":[203,256],"escudo-verde":[203,256],"busto":[295,369],"ojo":[352,234],"aviso":[264,234],"malvadulce":[389,487],"balanza":[681,512],"caldero-cobre":[490,447],"flor":[504,587],"frasco":[486,504],"guantes":[486,480],"jupiter":[400,400],"luna-1":[230,230],"luna-2":[230,230],"luna-3":[230,230],"luna-4":[230,230],"luna-5":[230,230],"orejeras":[655,428],"planta":[433,534],"pluma":[792,288],"saturno":[666,350],"sol":[604,604],"telescopio":[567,642],"tierra":[400,400],"varita":[941,358]};
 function ig(n, alt, st, cls){ var d = DIM[n]||[1,1]; return '<img width="'+d[0]+'" height="'+d[1]+'" src="img/'+n+'.webp" alt="'+alt+'"'+(cls?' class="'+cls+'"':'')+' style="'+st+'">'; }
 var RAYS = (function(){ var s=''; for (var i=0;i<16;i++){ var a=i*Math.PI/8, r=i%2?31:46; s+='<path d="M'+(50+13*Math.cos(a)).toFixed(1)+' '+(50+13*Math.sin(a)).toFixed(1)+'L'+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)+'"/>'; } return s; })();
 var GLOW = '<svg class="glow" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#halo)"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">'+RAYS+'</g><circle cx="50" cy="50" r="7" fill="#fff6d2" stroke="currentColor" stroke-width="1.5"/></svg>';
@@ -205,11 +206,12 @@ function titleArt(s, l){
   if (s.art==='herb') return l.n===1 ? pl('mandragora-raiz',14,'Grabado de una mandrágora que chilla en su maceta','',1) : l.n===2 ? pl('caldero-cobre',18,'Grabado de un caldero de cobre','',1) : l.n===4 ? pl('malvadulce',15.5,'Grabado de una malvadulce en flor','',1) : pl('flor',14.5,'Grabado de una planta en flor','',1);
   if (s.art==='dark') return l.n===3 ? pl('duelo',18,'Grabado de un escudo con dos varitas cruzadas','',1) : pl('craneo',20,'Grabado de una calavera sobre un libro, junto a una vela','',1);
   if (s.art==='astro') return l.n===3 ? pl('armilar',16,'Grabado de una esfera armilar','',1) : pl('telescopio',17,'Grabado de un telescopio','',1);
-  if (s.art==='transf') return l.n===3 ? pl('tomo',15.5,'Grabado de un libro antiguo cerrado con cadenas y un candado','',1) : pl('tetera',20,'Grabado de una tetera a medio transformar en ratón','',1);
+  if (s.art==='transf') return l.n===4 ? pl('tijeras',16,'Grabado de unas tijeras a medio transformar en serpiente','',1) : l.n===3 ? pl('tomo',15.5,'Grabado de un libro antiguo cerrado con cadenas y un candado','',1) : pl('tetera',20,'Grabado de una tetera a medio transformar en ratón','',1);
   if (l.n===2) return pl('estatuto',16.5,'Grabado de un pergamino con un sello de lacre','',1);
   return pl('sombrero',20,'Grabado de un sombrero de mago sobre un libro, con una varita','',1);
 }
 function pillar(art, title, text){ return '<div class="tile pil"><span class="pi">'+art+'</span><div><h4>'+title+'</h4><p>'+text+'</p></div></div>'; }
+var FLECHA = '<svg viewBox="0 0 60 40" aria-hidden="true"><path class="dash" d="M4 26C18 8 38 8 52 20" fill="none" stroke="#8a2f2a" stroke-width="2.6" stroke-linecap="round"/><path d="M43 12L54 22L40 27" fill="none" stroke="#8a2f2a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var IC_MIND = ig('busto','Grabado de un busto con los ojos cerrados','width:4em');
 var IC_EYE = ig('ojo','Grabado de un ojo abierto','width:5em');
 var IC_WAND = '<span class="mini">'+wandFig(5)+'</span>';
@@ -546,6 +548,78 @@ var BOOK = [
         '<p>Ver un recuerdo ajeno no nos da todo lo que esa persona sabe. Si la vemos leer un libro, solo aprenderemos lo que <strong>nosotros</strong> consigamos leer y comprender.</p>'+
         '<div class="qa"><b>¿Arresto Momentum controla el tiempo?</b>No: detiene a la persona, no el tiempo.</div>'+
         '<div class="quote">Conocer los límites de la magia es tan importante como conocer sus capacidades.</div>' }
+   ]
+  ] },
+  { num:4, title:'Teoría de la transformación', pages:[
+   [ { t:'Qué ocurre en una transformación', html:
+        '<p class="lead">Transformar es convertir un objeto en otro completamente distinto. La magia reorganiza las moléculas del objeto original: usa partículas del entorno cuando las necesita y libera otras durante el proceso.</p>'+
+        '<p>Cuando unas tijeras se convierten en serpiente no cambia solo su apariencia, sino también su <strong>composición</strong> y su <strong>estructura</strong>. Con experiencia, el cambio llega a ser casi instantáneo.</p>'+
+        '<div class="qa"><b>Si cambia por dentro, ¿por qué conserva propiedades del original?</b>Porque la transformación no es permanente. En algún momento volverá a su estado original.</div>' },
+     { t:'De lo sencillo a lo difícil', html:
+        '<p>En los cuatro primeros años se transforman sobre todo <strong>objetos inanimados en otros objetos inanimados</strong>. Su estructura es menos compleja que la de un ser vivo.</p>'+
+        '<div class="tiles dosc">'+
+          '<div class="tile cen"><div class="cambio">'+ig('cerilla','Grabado de una cerilla','height:5.4em;width:auto')+FLECHA+ig('aguja','Grabado de una aguja enhebrada','height:5.4em;width:auto')+'</div><h4>Sencillo</h4><p>Una cerilla en una aguja</p></div>'+
+          '<div class="tile cen"><div class="cambio">'+ig('erizo','Grabado de un erizo','width:5.6em')+FLECHA+ig('alfiletero','Grabado de un alfiletero','width:4.6em')+'</div><h4>Más difícil</h4><p>Un erizo en un alfiletero</p></div>'+
+        '</div>'+
+        '<p class="nota">Para la cerilla y la aguja practicamos <strong>Conmutocus</strong>. El catálogo general recoge <strong>Acufors</strong>.</p>' }
+   ],
+   [ { t:'Los cuatro elementos de un hechizo', html:
+        '<div class="tiles cuatro">'+
+          pillar(ig('vela','Grabado de una vela encendida','height:4.6em;width:auto'),'Fuerza de voluntad','El impulso mental que impone nuestra intención sobre el objeto.')+
+          pillar(IC_MIND,'Concentración','Dirige la mente hacia el resultado exacto que queremos conseguir.')+
+          pillar(IC_WAND,'Movimiento de varita','Canaliza la magia y la orienta con precisión.')+
+          pillar(ig('libros','Grabado de unos libros antiguos','width:4.6em'),'Encantamiento','Dirige la magia mediante palabras concretas, bien pronunciadas.')+
+        '</div>' },
+     { t:'La fuerza de voluntad', html:
+        '<p>Todo objeto tiende a <strong>seguir siendo lo que es</strong>. Se parece a la primera ley de Newton: lo que está en reposo sigue en reposo hasta que una fuerza externa actúa sobre ello. En Transformaciones, esa fuerza es nuestra magia.</p>'+
+        '<div class="aside"><b>A mayor tamaño, mayor resistencia</b>También cuesta más cuanto más complejo es el objeto. Un ser vivo exige todavía más esfuerzo, por su complejidad y su conciencia.</div>' }
+   ],
+   [ { t:'La concentración', html:
+        '<p>Antes de lanzar el hechizo hay que imaginar con claridad el objeto final y <strong>visualizar cómo cambia</strong> el original hasta convertirse en él.</p>'+
+        '<ul class="l">'+
+          '<li><strong>Parecido:</strong> es más sencillo transformar dos objetos similares que dos muy distintos.</li>'+
+          '<li><strong>Complejidad:</strong> cuanto más complejo es el resultado, más concentración exige.</li>'+
+          '<li><strong>Cantidad de cambios:</strong> cuantas más características se modifican, más atención hace falta.</li>'+
+        '</ul>'+
+        '<div class="hazard">'+WARN_ICON+'Hay que mantenerla hasta el final</div>'+
+        '<p>La mayoría de las transformaciones duran uno o dos segundos. Si perdemos la concentración antes de tiempo, el hechizo puede quedar incompleto.</p>' },
+     { t:'Estudiar con los cinco sentidos', html:
+        '<p>Para prepararla se estudian los dos objetos, el de partida y el de llegada:</p>'+
+        '<ul class="l dos">'+
+          '<li><strong>Vista:</strong> color, forma y tamaño.</li>'+
+          '<li><strong>Oído:</strong> sonidos fuertes o leves, graves o agudos.</li>'+
+          '<li><strong>Olfato:</strong> su olor.</li>'+
+          '<li><strong>Tacto:</strong> textura y rugosidad.</li>'+
+          '<li><strong>Gusto:</strong> solo si es seguro y apropiado.</li>'+
+        '</ul>'+
+        '<p>También hay que comprender su utilidad, su composición y su estructura molecular.</p>' }
+   ],
+   [ { t:'El movimiento de la varita', html:
+        '<div style="text-align:center;margin:.2em 0 .7em">'+wandFig(12)+'</div>'+
+        '<p>En Transformaciones los movimientos son pequeños, sencillos y, sobre todo, <strong>precisos</strong>. Los más habituales son:</p>'+
+        '<ul class="l">'+
+          '<li>Golpes suaves o toques.</li>'+
+          '<li>Pequeñas estocadas.</li>'+
+          '<li>Movimientos breves y controlados.</li>'+
+        '</ul>'+
+        '<p>Un gesto preciso es mucho más eficaz que uno amplio y descontrolado.</p>' },
+     { t:'El encantamiento', html:
+        '<p>Muchos encantamientos tienen <strong>raíces latinas</strong>. Como no hablamos latín, hay que cuidar mucho la pronunciación y respetar las palabras establecidas: un pequeño error puede hacer que el hechizo no funcione como esperamos.</p>'+
+        '<div class="qa"><b>Si pronuncio mal, ¿puede salir otro hechizo?</b>Podría pasar si además se hacen los movimientos exactos de ese otro hechizo, pero es muy raro equivocarse así en las dos cosas a la vez.</div>' }
+   ],
+   [ { t:'Hechizos estáticos y dinámicos', html:
+        '<table class="cmp"><tr><th>Estático</th><th>Dinámico</th></tr>'+
+          '<tr><td>Su efecto es inmediato y termina casi al acabar el lanzamiento</td><td>Su efecto sigue activo después de lanzarlo</td></tr>'+
+          '<tr><td>Pide concentración al lanzarlo</td><td>Pide concentración constante</td></tr>'+
+        '</table>'+
+        '<div class="aside"><b>Todas nuestras transformaciones son estáticas</b>Se completan en un instante y no se pueden modificar a mitad del proceso. Hay que tener muy claro qué queremos conseguir antes de pronunciar el encantamiento.</div>' },
+     { t:'Las variaciones', html:
+        '<p>Cada hechizo está pensado para un objeto concreto, pero con experiencia y concentración admite cambios:</p>'+
+        '<ul class="l">'+
+          '<li><strong>En el objeto de partida:</strong> el hechizo que convierte el humo en una daga también podría funcionar con vapor, porque se parecen lo suficiente.</li>'+
+          '<li><strong>En el resultado:</strong> podemos decorar la esfera de un reloj o crear una pluma de varios colores.</li>'+
+        '</ul>'+
+        '<p>Cuanto más elaborado sea el resultado, más concentración exige. En los primeros cursos hay que limitarse a las transformaciones que se enseñan.</p>' }
    ]
   ] }
  ] },
