@@ -100,6 +100,7 @@ ul.warn{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}ul.warn li::before{
 .narrow .med{width:8.4em!important}.tile.cen{text-align:center}.tile.cen>img{display:block;margin:0 auto .4em}.tile.cen h4{justify-content:center}ul.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}
 .tl{list-style:none;margin:.7em 0 .6em;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 .7em;text-align:center}.tl li{position:relative;padding-top:1.15em}.tl li::before{content:'';position:absolute;top:.38em;left:-.35em;right:-.35em;border-top:2px solid color-mix(in srgb,var(--acc) 55%,transparent)}.tl li:first-child::before{left:50%}.tl li:last-child::before{right:50%}.tl li::after{content:'';position:absolute;top:.06em;left:50%;width:.56em;height:.56em;background:var(--rub);transform:translateX(-50%) rotate(45deg);outline:3px solid #ece9d2}
 .tl b{display:block;font:1.5em/1.1 var(--sc);font-weight:400;color:var(--acc)}.tl span{display:block;font-size:.93em;line-height:1.22}
+.cinco{list-style:none;margin:1em 0 .6em;padding:0;display:flex;justify-content:space-between;align-items:flex-end;gap:.4em;text-align:center;font:1em/1.1 var(--sc);color:var(--acc)}.cinco li{flex:none}.cinco img{display:block;margin:0 auto .3em;max-width:100%;object-fit:contain}.narrow .cinco{font-size:.82em;flex-wrap:wrap;justify-content:center;gap:.7em .6em}.narrow .cinco li{flex:0 0 30%}
 /* ---- portadilla, indice, guarda ---- */
 .title .fit{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center}
 .title h2{font:3.35em/.95 var(--cap);font-weight:400;margin:0;color:var(--acc);text-wrap:balance}.title h2.lg{font-size:2.6em}
@@ -156,7 +157,7 @@ ul.warn{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}ul.warn li::before{
 <div class="probe" id="probe" aria-hidden="true"></div>
 <script>
 /* ---------- Ilustraciones ---------- */
-var DIM = {"estatuto":[660,699],"hoguera":[819,729],"lupa":[722,609],"casa":[797,798],"duelo":[621,522],"bowtruckle":[741,544],"diablillo":[540,590],"sombrero":[680,531],"tetera":[752,493],"armilar":[551,672],"craneo":[688,501],"mandragora-raiz":[492,645],"escudo-plata":[203,256],"escudo-mitad":[203,256],"escudo-verde":[203,256],"busto":[295,369],"ojo":[352,234],"aviso":[264,234],"malvadulce":[389,487],"balanza":[681,512],"caldero-cobre":[490,447],"flor":[504,587],"frasco":[486,504],"guantes":[486,480],"jupiter":[400,400],"luna-1":[230,230],"luna-2":[230,230],"luna-3":[230,230],"luna-4":[230,230],"luna-5":[230,230],"orejeras":[655,428],"planta":[433,534],"pluma":[792,288],"saturno":[666,350],"sol":[604,604],"telescopio":[567,642],"tierra":[400,400],"varita":[941,358]};
+var DIM = {"tomo":[575,619],"comida":[777,302],"filtro":[434,585],"ramo":[439,491],"pensadero":[600,654],"estatuto":[660,699],"hoguera":[819,729],"lupa":[722,609],"casa":[797,798],"duelo":[621,522],"bowtruckle":[741,544],"diablillo":[540,590],"sombrero":[680,531],"tetera":[752,493],"armilar":[551,672],"craneo":[688,501],"mandragora-raiz":[492,645],"escudo-plata":[203,256],"escudo-mitad":[203,256],"escudo-verde":[203,256],"busto":[295,369],"ojo":[352,234],"aviso":[264,234],"malvadulce":[389,487],"balanza":[681,512],"caldero-cobre":[490,447],"flor":[504,587],"frasco":[486,504],"guantes":[486,480],"jupiter":[400,400],"luna-1":[230,230],"luna-2":[230,230],"luna-3":[230,230],"luna-4":[230,230],"luna-5":[230,230],"orejeras":[655,428],"planta":[433,534],"pluma":[792,288],"saturno":[666,350],"sol":[604,604],"telescopio":[567,642],"tierra":[400,400],"varita":[941,358]};
 function ig(n, alt, st, cls){ var d = DIM[n]||[1,1]; return '<img width="'+d[0]+'" height="'+d[1]+'" src="img/'+n+'.webp" alt="'+alt+'"'+(cls?' class="'+cls+'"':'')+' style="'+st+'">'; }
 var RAYS = (function(){ var s=''; for (var i=0;i<16;i++){ var a=i*Math.PI/8, r=i%2?31:46; s+='<path d="M'+(50+13*Math.cos(a)).toFixed(1)+' '+(50+13*Math.sin(a)).toFixed(1)+'L'+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)+'"/>'; } return s; })();
 var GLOW = '<svg class="glow" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#halo)"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">'+RAYS+'</g><circle cx="50" cy="50" r="7" fill="#fff6d2" stroke="currentColor" stroke-width="1.5"/></svg>';
@@ -204,7 +205,7 @@ function titleArt(s, l){
   if (s.art==='herb') return l.n===1 ? pl('mandragora-raiz',14,'Grabado de una mandrágora que chilla en su maceta','',1) : l.n===2 ? pl('caldero-cobre',18,'Grabado de un caldero de cobre','',1) : l.n===4 ? pl('malvadulce',15.5,'Grabado de una malvadulce en flor','',1) : pl('flor',14.5,'Grabado de una planta en flor','',1);
   if (s.art==='dark') return l.n===3 ? pl('duelo',18,'Grabado de un escudo con dos varitas cruzadas','',1) : pl('craneo',20,'Grabado de una calavera sobre un libro, junto a una vela','',1);
   if (s.art==='astro') return l.n===3 ? pl('armilar',16,'Grabado de una esfera armilar','',1) : pl('telescopio',17,'Grabado de un telescopio','',1);
-  if (s.art==='transf') return pl('tetera',20,'Grabado de una tetera a medio transformar en ratón','',1);
+  if (s.art==='transf') return l.n===3 ? pl('tomo',15.5,'Grabado de un libro antiguo cerrado con cadenas y un candado','',1) : pl('tetera',20,'Grabado de una tetera a medio transformar en ratón','',1);
   if (l.n===2) return pl('estatuto',16.5,'Grabado de un pergamino con un sello de lacre','',1);
   return pl('sombrero',20,'Grabado de un sombrero de mago sobre un libro, con una varita','',1);
 }
@@ -472,6 +473,79 @@ var BOOK = [
           '<li>Dolor</li><li>Despartición</li><li>Desgarramientos mortales</li><li>Privación de la vida</li><li>Atascamientos</li><li>Deformaciones</li><li>Inmovilización</li><li>Empalme</li>'+
         '</ul>'+
         '<div class="aside"><b>Prudencia</b>Una Transfiguración mal ejecutada puede provocar daños graves y permanentes. Hay que practicar siempre con prudencia y bajo la supervisión del profesor.</div>' }
+   ]
+  ] },
+  { num:3, title:'Las cinco excepciones de la Ley de Gamp', pages:[
+   [ { t:'Una magia con límites', html:
+        '<p>Con la magia transformamos objetos, los hacemos desaparecer y conjuramos otros. Pero <strong>no podemos crear algo de la nada</strong>, y la Ley de Gamp recoge cinco excepciones que nadie puede saltarse:</p>'+
+        '<ol class="cinco">'+
+          '<li>'+ig('comida','','height:2.3em;width:auto')+'Comida</li>'+
+          '<li>'+ig('varita','','height:2.3em;width:auto')+'Energía<br>mágica</li>'+
+          '<li>'+ig('filtro','','height:4.6em;width:auto')+'Amor</li>'+
+          '<li>'+ig('ramo','','height:4.6em;width:auto')+'Vida</li>'+
+          '<li>'+ig('pensadero','','height:4.3em;width:auto')+'Conocimiento</li>'+
+        '</ol>' },
+     { t:'Primera excepción: la comida', html:
+        '<img class="fr-r med" src="img/comida.webp" width="777" height="302" alt="Grabado de una tabla con pan, queso y una manzana" style="width:13.5em">'+
+        '<p>No se puede crear de la nada. Habría que conocer cada pequeña cosa que aporta un alimento, y eso es demasiado difícil.</p>'+
+        '<ul class="l">'+
+          '<li>Si convertimos un objeto en comida, por dentro <strong>sigue siendo ese objeto</strong>: es lo que estaríamos ingiriendo.</li>'+
+          '<li>Por mucho que se parezca a la auténtica, acabará por desaparecer.</li>'+
+          '<li>La comida que ya existe sí se puede <strong>duplicar</strong>.</li>'+
+        '</ul>' }
+   ],
+   [ { t:'Segunda excepción: la energía mágica', html:
+        '<p>Como la materia, la energía mágica no se crea ni se destruye. Podemos usar la nuestra y <strong>canalizarla con la varita</strong>, pero no fabricarla. Por eso no es posible conjurar:</p>'+
+        '<ul class="l">'+
+          '<li>Un <strong>dragón</strong> auténtico cuyo corazón sirva de núcleo para una varita.</li>'+
+          '<li>Un <strong>fénix</strong> verdadero, con lágrimas que curen heridas.</li>'+
+          '<li>El <strong>don de la magia</strong> para una persona que no lo tiene.</li>'+
+        '</ul>' },
+     { t:'¿Y los objetos mágicos?', html:
+        '<div class="tiles" style="grid-template-columns:1fr">'+
+          pillar(ig('copa','Grabado de una copa de oro','width:3.4em'),'Una copa encantada','Existe, pero su poder viene del encantamiento que alguien le aplicó. No forma parte de su naturaleza original y <strong>puede llegar a desaparecer</strong>.')+
+        '</div>'+
+        '<div class="qa"><b>¿Se puede conjurar una copia de un objeto mágico?</b>Se copiaría el objeto, pero no el hechizo que lleva.</div>'+
+        '<div class="qa"><b>¿Y si muere quien lo encantó?</b>Lo normal es que el hechizo deje de existir, aunque puede haber excepciones.</div>' }
+   ],
+   [ { t:'Tercera excepción: el amor', html:
+        '<img class="fr-r med" src="img/filtro.webp" width="434" height="585" alt="Grabado de un frasco de poción de amor con forma de corazón" style="width:7.4em">'+
+        '<p>Es la excepción más abstracta: no es un objeto ni una sustancia, sino un <strong>sentimiento</strong>. No se puede crear con transformaciones ni con conjuraciones, porque cada persona ama de una forma distinta.</p>'+
+        '<p>Obligar a alguien a sentirlo sería, además, un acto egoísta.</p>'+
+        '<table class="cmp"><tr><th>Atracción</th><th>Amor verdadero</th></tr>'+
+          '<tr><td>Es superficial</td><td>Es complejo y profundo</td></tr>'+
+          '<tr><td>Desaparece con el tiempo</td><td>Acepta defectos y virtudes</td></tr>'+
+          '<tr><td>Se puede forzar</td><td>Solo puede ser auténtico</td></tr>'+
+        '</table>' },
+     { t:'Las pociones de amor', html:
+        '<p>Provocan una <strong>atracción</strong> y una obsesión tan intensas que la persona cree estar enamorada. Son sentimientos artificiales: no crean un vínculo auténtico.</p>'+
+        '<div class="aside"><b>También sin pociones</b>La presión de los demás puede hacer que alguien crea sentir atracción. Es otra forma de forzarla.</div>' }
+   ],
+   [ { t:'Cuarta excepción: la vida', html:
+        '<img class="fr-r med" src="img/ramo.webp" width="439" height="491" alt="Grabado de un ramo de flores" style="width:9.4em">'+
+        '<p>La vida no puede crearse mediante la magia. Podemos imitar su <strong>apariencia</strong>, pero no crearla.</p>'+
+        '<ul class="l">'+
+          '<li><strong>Un ramo conjurado</strong> parece real, pero no está vivo: no necesita agua, no crece ni se marchita.</li>'+
+          '<li><strong>Un animal conjurado</strong> se mueve y se comporta como uno de verdad, pero no tiene vida propia.</li>'+
+          '<li><strong>Transformar</strong> un objeto en animal no es crear un ser vivo desde cero.</li>'+
+        '</ul>' },
+     { t:'Tampoco se puede devolver', html:
+        '<p>Cuando un ser vivo muere, ninguna conjuración ni transformación puede recuperarlo.</p>'+
+        '<div class="hazard">'+WARN_ICON+'Nunca se practica magia con personas</div>'+
+        '<p>Si una conjuración o un desvanecimiento sale mal, esa persona puede morir y no hay forma de revertirlo. El responsable será quien lanzó el hechizo.</p>' }
+   ],
+   [ { t:'Quinta excepción: el conocimiento', html:
+        '<p>Está formado por la <strong>información</strong>, los <strong>recuerdos</strong> y la <strong>experiencia</strong> que guardamos en la mente. No podemos crear el que nunca hemos adquirido.</p>'+
+        '<ul class="l">'+
+          '<li><strong>Un idioma que no hemos estudiado</strong> no se puede conjurar en la mente.</li>'+
+          '<li><strong>Un libro</strong> sí se puede conjurar o invocar, si conocemos su existencia y su contenido. Después hay que leerlo y estudiarlo.</li>'+
+        '</ul>' },
+     { t:'El pensadero', html:
+        '<img class="fr-r med" src="img/pensadero.webp" width="600" height="654" alt="Grabado de un pensadero del que salen hilos de recuerdos" style="width:9.6em">'+
+        '<p>Permite <strong>almacenar recuerdos</strong> y observarlos después. También podemos dejar los nuestros para que otros los contemplen.</p>'+
+        '<p>Ver un recuerdo ajeno no nos da todo lo que esa persona sabe. Si la vemos leer un libro, solo aprenderemos lo que <strong>nosotros</strong> consigamos leer y comprender.</p>'+
+        '<div class="qa"><b>¿Arresto Momentum controla el tiempo?</b>No: detiene a la persona, no el tiempo.</div>'+
+        '<div class="quote">Conocer los límites de la magia es tan importante como conocer sus capacidades.</div>' }
    ]
   ] }
  ] },
