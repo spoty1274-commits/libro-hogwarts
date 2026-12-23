@@ -107,7 +107,10 @@ ul.warn{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}ul.warn li::before{
 .title .sum{font:1em/1.35 var(--tx);color:var(--soft);margin:0;max-width:25em;text-wrap:balance}.title .sum i{font-style:normal;color:var(--rub);margin:0 .3em}
 .toc h2{font:2.9em/1 var(--cap);font-weight:400;margin:0;text-align:center;color:var(--acc)}
 .toc h2 .flo{width:5.4em;height:.36em;margin-top:.12em}.toc .fit{display:flex;flex-direction:column;justify-content:space-evenly}
-.toc ol,.toc ul{list-style:none;margin:0;padding:0}.toc ol>li{margin:0 0 .75em}.toc a{display:flex;align-items:baseline;color:inherit;text-decoration:none;text-align:left}
+.toc .sj{display:grid;grid-template-columns:5em 1fr;column-gap:.6em;align-items:center}.toc .sj+.sj{margin-top:1.1em}.toc .sj ul a{gap:0}.toc .sj ul .ln{width:5.8em}.toc .sj ul .t{text-wrap:balance}.toc .sj .dots{min-width:.5em;margin:0 .25em}.toc .si{grid-row:1/3;justify-self:center}.toc .sj>a{align-self:end}.toc .sj ul{align-self:start}
+.toc .colo{text-align:center}.toc .colo p{margin:.3em 0 0;font:italic 1.05em/1.3 var(--it);color:var(--soft)}
+.narrow .toc .sj{grid-template-columns:4em 1fr;column-gap:.7em;row-gap:.35em}.narrow .toc .si{grid-row:1;zoom:.76}.narrow .toc .colo img{zoom:.8}.narrow .toc .sj>a{align-self:center}.narrow .toc .sj ul{grid-column:1/-1}
+.toc ol,.toc ul{list-style:none;margin:0;padding:0}.toc ol{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.toc a{display:flex;align-items:baseline;color:inherit;text-decoration:none;text-align:left}
 .toc .t{font:1.42em/1.15 var(--sc)}.toc ol>li>a .t{color:var(--acc)}.toc ul a{padding:.07em 0 .07em .2em;gap:.6em}.toc ul .ln{flex:none;width:5.1em;font:1em/1 var(--sc);color:var(--rub)}.toc ul .t{font:italic 1.14em/1.15 var(--it)}
 .toc .dots{flex:1;min-width:1em;border-bottom:2px dotted color-mix(in srgb,var(--acc) 45%,transparent);transform:translateY(-.22em);margin:0 .4em}.toc .n{font:1.15em/1 var(--it)}.toc a:hover .t{color:var(--rub)}
 .plain .fit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1em;text-align:center}.plain p{margin:0;font:1.25em/1.3 var(--sc);letter-spacing:.09em;color:var(--acc)}.plain .it{font:italic 1.2em/1.35 var(--it);letter-spacing:0;color:var(--soft);max-width:19em}
@@ -705,7 +708,7 @@ var BOOK = [
 var A = { enc:['#1a6a47','Encantamientos'], astro:['#27506b','Astronomía'], transf:['#7a4a1c','Transformaciones'], herb:['#4c6420','Herbología'], dark:['#573350','Defensa'] };
 function roman(n){ var r=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];return r[n]||String(n); }
 var FLO = '<svg class="flo" viewBox="0 0 240 16" aria-hidden="true"><use href="#flourish"/></svg>';
-var pages = [{ type:'toc' }, { type:'front' }], firstOf = [];
+var pages = [{ type:'toc', k:0 }, { type:'toc', k:1 }], firstOf = [];
 BOOK.forEach(function(s, si){
   s.key = s.art || 'enc';
   s.lessons.forEach(function(l, li){
@@ -729,19 +732,25 @@ function secHTML(x, key){
   var f = FIG[x.t] || {};
   return '<section class="sec"><div class="sec-h"><span class="num"><i'+(roman(x.k).length>2?' class="s"':'')+'>'+roman(x.k)+'</i></span><h3>'+x.t+'</h3><hr></div>'+(f.pre||'')+initial(x.html, key)+(f.post||'')+'</section>';
 }
-function tocHTML(){
-  var h = '<h2>Índice'+FLO+'</h2><ol>';
-  BOOK.forEach(function(s){
-    h += '<li style="--acc:'+A[s.key][0]+'"><a href="#pag-'+s.lessons[0].page+'" data-go="'+(s.lessons[0].page-1)+'"><span class="t">'+s.name+'</span><span class="dots"></span><span class="n">'+s.lessons[0].page+'</span></a><ul>';
+var SUBJ = { enc:['sombrero',5,'Grabado de un sombrero de mago'], astro:['armilar',4.3,'Grabado de una esfera armilar'], transf:['tetera',5,'Grabado de una tetera a medio transformar'], herb:['planta',4.7,'Grabado de una planta en su maceta'], dark:['duelo',4.9,'Grabado de un escudo con dos varitas cruzadas'] };
+function tocCut(){                     /* reparte las asignaturas entre las dos hojas del índice */
+  var w = BOOK.map(function(s){ return 2+s.lessons.length; }), all = w.reduce(function(a, b){ return a+b; }, 0), best = 1, gap = 1e9, sum = 0;
+  w.forEach(function(x, i){ sum += x; var d = Math.abs(sum+1.5-(all-sum)); if (i < w.length-1 && d < gap) { gap = d; best = i+1; } });
+  return best;
+}
+function tocHTML(k){
+  var cut = tocCut(), h = (k ? '' : '<h2>Índice'+FLO+'</h2>')+'<ol'+(k ? ' start="'+(cut+1)+'"' : '')+'>';
+  (k ? BOOK.slice(cut) : BOOK.slice(0, cut)).forEach(function(s){
+    var g = SUBJ[s.key];
+    h += '<li class="sj" style="--acc:'+A[s.key][0]+'">'+ig(g[0], g[2], 'width:'+g[1]+'em', 'si')+'<a href="#pag-'+s.lessons[0].page+'" data-go="'+(s.lessons[0].page-1)+'"><span class="t">'+s.name+'</span><span class="dots"></span><span class="n">'+s.lessons[0].page+'</span></a><ul>';
     s.lessons.forEach(function(l){ h += '<li><a href="#pag-'+l.page+'" data-go="'+(l.page-1)+'"><span class="ln">Lección '+roman(l.n)+'</span><span class="t">'+l.title+'</span><span class="dots"></span><span class="n">'+l.page+'</span></a></li>'; });
     h += '</ul></li>';
   });
-  return h+'</ol>';
+  return h+'</ol>'+(k ? '<div class="colo"><img src="img/libros.webp" width="755" height="705" alt="Grabado de tres libros, un tintero y una pluma" style="width:9.5em">'+FLO+'<p>Tomados en las aulas, los invernaderos y la torre de Astronomía.</p></div>' : '');
 }
 var CREST = '<img class="crest" src="img/escudo-slytherin.webp" width="250" height="284" title="Escudo de Slytherin © Warner Bros." alt="Escudo de Slytherin" style="width:11.5em">';
 function inner(p){
-  if (p.type==='toc') return ['toc', tocHTML()];
-  if (p.type==='front') return ['plain', '<img src="img/libros.webp" width="755" height="705" alt="Grabado de tres libros, un tintero y una pluma" style="width:23em"><p>Apuntes de clase</p>'+FLO+'<p class="it">Tomados en las aulas, los invernaderos y la torre de Astronomía.</p>'];
+  if (p.type==='toc') return ['toc', tocHTML(p.k)];
   if (p.type==='blank') return ['plain', CREST+'<p>Astucia · Ambición · Excelencia</p>'+FLO];
   if (p.type==='end') return ['plain', '<img src="img/serpiente.webp" width="262" height="938" alt="Grabado de una serpiente enroscada en una varita" style="height:25em"><p>Draco dormiens nunquam titillandus</p>'+FLO];
   if (p.type==='title') {
@@ -775,7 +784,7 @@ function compose(i, side){             /* busca el cuerpo de letra que llena la 
   if (i < 0 || i >= pages.length) return '';
   var key = i+side; if (cache[key]) return cache[key];
   probe.innerHTML = shell(i, side);
-  var fit = probe.querySelector('.fit'), avail = fit.parentNode.clientHeight, t = pages[i].type, max = t==='body' ? 21.5 : 17, min = PH < 480 ? 13 : 9, lo = min, hi = max;
+  var fit = probe.querySelector('.fit'), avail = fit.parentNode.clientHeight, t = pages[i].type, max = t==='body' ? 21.5 : t==='toc' ? 18 : 17, min = PH < 480 ? 13 : 9, lo = min, hi = max;
   function tall(f){ fit.style.fontSize = f+'px'; return fit.scrollHeight > avail || fit.scrollWidth > fit.clientWidth+1; }
   if (tall(max)) { for (var k=0;k<8;k++){ var m=(lo+hi)/2; if (tall(m)) hi=m; else lo=m; } tall(lo); pages[i].fs = lo; } else pages[i].fs = max;
   if (fit.scrollHeight > avail+1) fit.parentNode.style.overflowY = 'auto';
@@ -875,7 +884,7 @@ var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = set
 
 (function(){ var m = document.getElementById('motes'); for (var i=0;i<12;i++){ var s = document.createElement('i'); s.style.cssText = 'left:'+Math.random()*100+'%;animation-duration:'+(18+Math.random()*18)+'s;animation-delay:'+(-Math.random()*30)+'s'; m.appendChild(s); } })();
 setCalm(); measure(); pos = fromHash(); show(pos, true);
-if (document.fonts && document.fonts.ready) Promise.all(['IM Fell Double Pica SC','IM Fell English SC','IM Fell English','EB Garamond'].map(function(f){ return document.fonts.load('17px "'+f+'"').catch(function(){}); })).then(function(){ cache = {}; settle(); show(pos, true); });
+if (document.fonts && document.fonts.ready) Promise.all(['17px "IM Fell Double Pica SC"','17px "IM Fell English SC"','17px "IM Fell English"','italic 17px "IM Fell English"','17px "EB Garamond"','italic 17px "EB Garamond"','600 17px "EB Garamond"','700 17px "EB Garamond"','italic 600 17px "EB Garamond"'].map(function(f){ return document.fonts.load(f).catch(function(){}); })).then(function(){ cache = {}; settle(); show(pos, true); });
 var keep = [];
 function fresh(){ if (busy) { setTimeout(fresh, 300); return; } cache = {}; show(pos, true); }
 window.addEventListener('load', function(){
