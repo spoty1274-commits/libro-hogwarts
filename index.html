@@ -76,7 +76,7 @@ ol.l>li{counter-increment:n;padding-left:1.7em}ol.l>li::before{content:counter(n
 .tile{position:relative;padding:.62em .85em .66em;background:rgba(255,255,244,.36);border:.42em solid transparent;border-image:var(--plaque) 14/7px;display:flow-root}
 .tile h4{margin:0 0 .2em;font:1.12em/1.1 var(--sc);font-weight:400;color:var(--acc);display:flex;align-items:center;gap:.42em}
 .tile p{margin:0;font-size:.95em;line-height:1.28}.tile .rn{font:1em/1 var(--cap);color:var(--rub)}.tile .rn::after{content:"."}
-.pil{display:flex;align-items:center;gap:1em}.pi{flex:0 0 5.2em;text-align:center}.pi img{display:block;margin:0 auto}.mini .glow{width:3em;height:3em;right:-1.1em;top:-1.35em}
+.tile .gx{color:var(--rub);letter-spacing:.06em;flex:none}.pil{display:flex;align-items:center;gap:1em}.pi{flex:0 0 5.2em;text-align:center}.pi img{display:block;margin:0 auto}.mini .glow{width:3em;height:3em;right:-1.1em;top:-1.35em}
 .tile img.ti{float:left;margin:0 .7em 0 0}
 .aside,.quote,.cmp,.row,.fig{clear:both}.aside{position:relative;margin:.55em 0 .1em;padding:.5em .9em .55em 1.1em;font:italic 1.03em/1.3 var(--it);color:#3c3a22;background:linear-gradient(90deg,rgba(203,170,84,.34),rgba(203,170,84,.10) 85%,transparent);border-left:.2em solid var(--rub)}
 .aside b{display:block;font:1em/1.15 var(--sc);font-weight:400;color:var(--rub);letter-spacing:.03em}.aside strong{color:var(--rub)}
@@ -150,7 +150,7 @@ ul.warn{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}ul.warn li::before{
 <div class="probe" id="probe" aria-hidden="true"></div>
 <script>
 /* ---------- Ilustraciones ---------- */
-var DIM = {"sombrero":[680,531],"tetera":[752,493],"armilar":[551,672],"craneo":[688,501],"mandragora-raiz":[492,645],"escudo-plata":[203,256],"escudo-mitad":[203,256],"escudo-verde":[203,256],"busto":[295,369],"ojo":[352,234],"aviso":[264,234],"malvadulce":[389,487],"balanza":[681,512],"caldero-cobre":[490,447],"flor":[504,587],"frasco":[486,504],"guantes":[486,480],"jupiter":[400,400],"luna-1":[230,230],"luna-2":[230,230],"luna-3":[230,230],"luna-4":[230,230],"luna-5":[230,230],"orejeras":[655,428],"planta":[433,534],"pluma":[792,288],"saturno":[666,350],"sol":[604,604],"telescopio":[567,642],"tierra":[400,400],"varita":[941,358]};
+var DIM = {"duelo":[621,522],"bowtruckle":[741,544],"diablillo":[540,590],"sombrero":[680,531],"tetera":[752,493],"armilar":[551,672],"craneo":[688,501],"mandragora-raiz":[492,645],"escudo-plata":[203,256],"escudo-mitad":[203,256],"escudo-verde":[203,256],"busto":[295,369],"ojo":[352,234],"aviso":[264,234],"malvadulce":[389,487],"balanza":[681,512],"caldero-cobre":[490,447],"flor":[504,587],"frasco":[486,504],"guantes":[486,480],"jupiter":[400,400],"luna-1":[230,230],"luna-2":[230,230],"luna-3":[230,230],"luna-4":[230,230],"luna-5":[230,230],"orejeras":[655,428],"planta":[433,534],"pluma":[792,288],"saturno":[666,350],"sol":[604,604],"telescopio":[567,642],"tierra":[400,400],"varita":[941,358]};
 function ig(n, alt, st, cls){ var d = DIM[n]||[1,1]; return '<img width="'+d[0]+'" height="'+d[1]+'" src="img/'+n+'.webp" alt="'+alt+'"'+(cls?' class="'+cls+'"':'')+' style="'+st+'">'; }
 var RAYS = (function(){ var s=''; for (var i=0;i<16;i++){ var a=i*Math.PI/8, r=i%2?31:46; s+='<path d="M'+(50+13*Math.cos(a)).toFixed(1)+' '+(50+13*Math.sin(a)).toFixed(1)+'L'+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)+'"/>'; } return s; })();
 var GLOW = '<svg class="glow" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#halo)"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">'+RAYS+'</g><circle cx="50" cy="50" r="7" fill="#fff6d2" stroke="currentColor" stroke-width="1.5"/></svg>';
@@ -196,7 +196,7 @@ var FIG = {
 function titleArt(s, l){
   function pl(n, w, alt, cap, plain){ return ig(n, alt, 'width:'+w+'em', plain?'':'plate')+(cap?'<p class="cap">'+cap+'</p>':''); }
   if (s.art==='herb') return l.n===1 ? pl('mandragora-raiz',14,'Grabado de una mandrágora que chilla en su maceta','',1) : l.n===2 ? pl('caldero-cobre',18,'Grabado de un caldero de cobre','',1) : l.n===4 ? pl('malvadulce',15.5,'Grabado de una malvadulce en flor','',1) : pl('flor',14.5,'Grabado de una planta en flor','',1);
-  if (s.art==='dark') return pl('craneo',20,'Grabado de una calavera sobre un libro, junto a una vela','',1);
+  if (s.art==='dark') return l.n===3 ? pl('duelo',18,'Grabado de un escudo con dos varitas cruzadas','',1) : pl('craneo',20,'Grabado de una calavera sobre un libro, junto a una vela','',1);
   if (s.art==='astro') return l.n===3 ? pl('armilar',16,'Grabado de una esfera armilar','',1) : pl('telescopio',17,'Grabado de un telescopio','',1);
   if (s.art==='transf') return pl('tetera',20,'Grabado de una tetera a medio transformar en ratón','',1);
   return pl('sombrero',20,'Grabado de un sombrero de mago sobre un libro, con una varita','',1);
@@ -615,6 +615,77 @@ var BOOK = [
           '<div class="tile"><div style="padding:2.2em 1.6em .5em 0">'+wandFig(7)+'</div><h4>Lumos</h4><p><em>Encantamiento de iluminación.</em> Enciende una luz en la punta de la varita. Sirve para iluminar pasadizos, bosques y habitaciones oscuras; revelar puertas, entradas o mensajes ocultos; y repeler a ciertas criaturas sensibles a la luz.</p></div>'+
           '<div class="tile"><img src="img/vela.webp" width="554" height="603" alt="Grabado de una vela" style="display:block;height:6.600em;margin:0 auto .4em"><h4>Nox</h4><p><em>Contraencantamiento de Lumos.</em> Apaga la luz que hemos encendido en la punta de la varita con Lumos.</p></div>'+
         '</div>' }
+   ]
+  ] },
+  { num:3, title:'Diablillos, bowtruckles y Flipendo', pages:[
+   [ { t:'Atacar o defender', html:
+        '<div class="qa"><b>En un duelo, ¿es mejor atacar o defenderse primero?</b></div>'+
+        '<div class="tiles">'+
+          '<div class="tile"><h4>'+shield('verde')+'Defender primero</h4><p>Da tiempo a observar al rival, descubrir sus patrones y encontrar su punto débil. Quien ataca sin conocer al otro no sabe a qué se enfrenta.</p></div>'+
+          '<div class="tile"><h4>'+shield('plata')+'Atacar primero</h4><p>Compensa por sorpresa: un <strong>Expelliarmus</strong> o un aturdimiento a tiempo puede evitar el combate entero.</p></div>'+
+        '</div>'+
+        '<ul class="l">'+
+          '<li>El objetivo es <strong>salir con vida</strong>, no ganar a toda costa.</li>'+
+          '<li>Atacar sin medida agota el <strong>flujo mágico</strong> y nos deja vendidos.</li>'+
+        '</ul>' }
+   ],
+   [ { t:'Las criaturas mágicas', html:
+        '<p>Viven en cualquier rincón del planeta. El Ministerio de Magia las <strong>identifica y registra</strong> para saber que existen y dónde están.</p>'+
+        '<ul class="l">'+
+          '<li><strong>Registrar no es poseer.</strong> Siguen siendo salvajes y viven en su estado natural.</li>'+
+          '<li><strong>También las crías.</strong> Los magizoólogos patrullan cada zona y anotan los nacimientos.</li>'+
+          '<li><strong>Es obligatorio.</strong> Tener una criatura mágica sin registrar es un delito. Los animales comunes, como un perro, no se registran.</li>'+
+          '<li><strong>Aún quedan por descubrir.</strong> Quien encuentra una especie nueva suele ponerle el nombre.</li>'+
+        '</ul>' }
+   ],
+   [ { t:'Bestias, seres y espíritus', html:
+        '<div class="tiles" style="grid-template-columns:1fr">'+
+          '<div class="tile"><h4><span class="rn">I</span>Bestias</h4><p>No razonan lo suficiente para comunicarse con nosotros ni para entender las normas del mundo mágico. Los <strong>dementores</strong> están aquí: se los puede tocar y los controla el Ministerio.</p></div>'+
+          '<div class="tile"><h4><span class="rn">II</span>Seres</h4><p>Tienen una inteligencia superior: comprenden las leyes mágicas, respetan la zona que se les asigna y responden de lo que hacen. Las <strong>sirenas</strong> son seres.</p></div>'+
+          '<div class="tile"><h4><span class="rn">III</span>Espíritus</h4><p>Los <strong>fantasmas</strong>. Son intangibles y pidieron una categoría propia para no estar entre los seres.</p></div>'+
+        '</div>'+
+        '<div class="aside"><b>Bestias por decisión propia</b>Los <strong>centauros</strong> y los <strong>tritones</strong> son inteligentes, pero eligieron ser bestias para no someterse a las leyes del Ministerio. Cada grupo tiene su territorio, y entrar en él puede ser mortal.</div>' },
+     { t:'¿Y los retratos?', html:
+        '<p>No son espíritus, sino <strong>objetos encantados</strong>. El hechizo <strong>Animatus</strong> da vida, conciencia y raciocinio a un objeto inerte.</p>' }
+   ],
+   [ { t:'Grado de peligrosidad', html:
+        '<p>Lo ideó <strong>Grogan Stump</strong>, ministro de Magia, en 1811. Cuantas más X tiene una criatura, más peligrosa es para magos y no magos.</p>'+
+        '<div class="tiles" style="grid-template-columns:1fr;gap:.4em">'+
+          '<div class="tile"><h4><span class="gx">X</span>Aburrida</h4><p>Sin interés para el Ministerio, aunque tenga utilidad. <em>El gusarajo, cuyo moco se usa en pociones.</em></p></div>'+
+          '<div class="tile"><h4><span class="gx">XX</span>Inofensiva</h4><p>Eso no quita que pueda hacernos daño. <em>Diablillo, bowtruckle y mooncalf.</em></p></div>'+
+          '<div class="tile"><h4><span class="gx">XXX</span>Requiere un mago competente</h4><p>Hace falta habilidad para sobrevivir a su ataque. <em>Escarbato, kneazle e hipogrifo.</em></p></div>'+
+          '<div class="tile"><h4><span class="gx">XXXX</span>Muy peligrosa</h4><p>Exige conocimientos especializados. <em>Thestral y fénix.</em></p></div>'+
+          '<div class="tile"><h4><span class="gx">XXXXX</span>Mata magos</h4><p><em>Nundu, dragón, graphorn y basilisco.</em></p></div>'+
+        '</div>'+
+        '<div class="aside"><b>Peligro no es fuerza</b>Dos criaturas con las mismas X son igual de peligrosas, pero eso no dice cuál vencería a la otra.</div>' }
+   ],
+   [ { t:'Los diablillos', html:
+        '<img class="fr-r" src="img/diablillo.webp" width="540" height="590" alt="Grabado de un diablillo" style="width:11em">'+
+        '<p>También llamados <em>imps</em>. Son criaturas de grado <strong>XX</strong>, traviesas y bromistas.</p>'+
+        '<ul class="l">'+
+          '<li><strong>Tamaño.</strong> Entre 15 y 20 cm. Se confunden con las pixies, pero de cerca no se parecen en nada.</li>'+
+          '<li><strong>Origen.</strong> Gran Bretaña e Irlanda, aunque migran a otros lugares.</li>'+
+          '<li><strong>Magia.</strong> Tienen poca. Algunos aparecen y desaparecen para molestar mejor.</li>'+
+          '<li><strong>Peligro.</strong> Sus bromas causan daños leves, pero atacan en grupo y pueden acabar mal cerca de un pantano.</li>'+
+        '</ul>' },
+     { t:'Cómo librarse de ellos', html:
+        '<ul class="l">'+
+          '<li><strong>Flipendo.</strong> Los desestabiliza. Basta con darle a uno o dos para que huya todo el grupo.</li>'+
+          '<li><strong>Verdimillious.</strong> Lanza chispas verdes que los distraen: se van a perseguirlas.</li>'+
+          '<li><strong>Arresto Momentum.</strong> Lanzado sobre una zona, los deja suspendidos en el aire.</li>'+
+        '</ul>'+
+        '<div class="aside"><b>Lo mejor, retirarse</b>Pocas criaturas nos persiguen más allá de unos metros.</div>' }
+   ],
+   [ { t:'Los bowtruckles', html:
+        '<img class="fr-r" src="img/bowtruckle.webp" width="741" height="544" alt="Grabado de un bowtruckle sobre una rama" style="width:13em">'+
+        '<p>Se camuflan como ramitas en los árboles donde viven. No pasan de 20 cm y son de grado <strong>XX</strong>.</p>'+
+        '<ul class="l">'+
+          '<li><strong>Carácter.</strong> Tranquilos. Solo atacan si alguien molesta su árbol; si mostramos respeto, nos tratan como a un amigo de visita.</li>'+
+          '<li><strong>Madera de varita.</strong> Sus árboles se impregnan de magia, y con esa madera se fabrican varitas.</li>'+
+          '<li><strong>Cerrajeros.</strong> Abren cerraduras con una facilidad asombrosa.</li>'+
+          '<li><strong>Cómo ganárselos.</strong> Con cochinillas de la humedad, su comida habitual, o con huevos de hada, que son su manjar.</li>'+
+          '<li><strong>Protegidos.</strong> El Ministerio los ampara porque se cazan de forma ilegal para venderlos a fabricantes de varitas.</li>'+
+        '</ul>' }
    ]
   ] }
  ] }
