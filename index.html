@@ -97,6 +97,9 @@ img{max-width:100%}.fit img{height:auto;width:auto}
 .hazard{display:flex;align-items:center;gap:.5em;font:1.2em/1.15 var(--sc);color:var(--rub);margin:0 0 .4em}
 ul.warn{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}ul.warn li::before{background:var(--rub)}
 .cmp{width:100%;border-collapse:collapse;margin:.4em 0;font-size:.95em;line-height:1.2}.cmp td,.cmp th{padding:.2em .5em;border-bottom:1px solid color-mix(in srgb,var(--acc) 40%,transparent);text-align:center}.cmp th{font:1.08em/1.15 var(--sc);color:var(--acc);border-bottom:2px solid var(--acc)}.cmp td:first-child{text-align:left;font-style:italic}
+.narrow .med{width:8.4em!important}.tile.cen{text-align:center}.tile.cen>img{display:block;margin:0 auto .4em}.tile.cen h4{justify-content:center}ul.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}
+.tl{list-style:none;margin:.7em 0 .6em;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 .7em;text-align:center}.tl li{position:relative;padding-top:1.15em}.tl li::before{content:'';position:absolute;top:.38em;left:-.35em;right:-.35em;border-top:2px solid color-mix(in srgb,var(--acc) 55%,transparent)}.tl li:first-child::before{left:50%}.tl li:last-child::before{right:50%}.tl li::after{content:'';position:absolute;top:.06em;left:50%;width:.56em;height:.56em;background:var(--rub);transform:translateX(-50%) rotate(45deg);outline:3px solid #ece9d2}
+.tl b{display:block;font:1.5em/1.1 var(--sc);font-weight:400;color:var(--acc)}.tl span{display:block;font-size:.93em;line-height:1.22}
 /* ---- portadilla, indice, guarda ---- */
 .title .fit{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center}
 .title h2{font:3.35em/.95 var(--cap);font-weight:400;margin:0;color:var(--acc);text-wrap:balance}.title h2.lg{font-size:2.6em}
@@ -153,7 +156,7 @@ ul.warn{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}ul.warn li::before{
 <div class="probe" id="probe" aria-hidden="true"></div>
 <script>
 /* ---------- Ilustraciones ---------- */
-var DIM = {"duelo":[621,522],"bowtruckle":[741,544],"diablillo":[540,590],"sombrero":[680,531],"tetera":[752,493],"armilar":[551,672],"craneo":[688,501],"mandragora-raiz":[492,645],"escudo-plata":[203,256],"escudo-mitad":[203,256],"escudo-verde":[203,256],"busto":[295,369],"ojo":[352,234],"aviso":[264,234],"malvadulce":[389,487],"balanza":[681,512],"caldero-cobre":[490,447],"flor":[504,587],"frasco":[486,504],"guantes":[486,480],"jupiter":[400,400],"luna-1":[230,230],"luna-2":[230,230],"luna-3":[230,230],"luna-4":[230,230],"luna-5":[230,230],"orejeras":[655,428],"planta":[433,534],"pluma":[792,288],"saturno":[666,350],"sol":[604,604],"telescopio":[567,642],"tierra":[400,400],"varita":[941,358]};
+var DIM = {"estatuto":[660,699],"hoguera":[819,729],"lupa":[722,609],"casa":[797,798],"duelo":[621,522],"bowtruckle":[741,544],"diablillo":[540,590],"sombrero":[680,531],"tetera":[752,493],"armilar":[551,672],"craneo":[688,501],"mandragora-raiz":[492,645],"escudo-plata":[203,256],"escudo-mitad":[203,256],"escudo-verde":[203,256],"busto":[295,369],"ojo":[352,234],"aviso":[264,234],"malvadulce":[389,487],"balanza":[681,512],"caldero-cobre":[490,447],"flor":[504,587],"frasco":[486,504],"guantes":[486,480],"jupiter":[400,400],"luna-1":[230,230],"luna-2":[230,230],"luna-3":[230,230],"luna-4":[230,230],"luna-5":[230,230],"orejeras":[655,428],"planta":[433,534],"pluma":[792,288],"saturno":[666,350],"sol":[604,604],"telescopio":[567,642],"tierra":[400,400],"varita":[941,358]};
 function ig(n, alt, st, cls){ var d = DIM[n]||[1,1]; return '<img width="'+d[0]+'" height="'+d[1]+'" src="img/'+n+'.webp" alt="'+alt+'"'+(cls?' class="'+cls+'"':'')+' style="'+st+'">'; }
 var RAYS = (function(){ var s=''; for (var i=0;i<16;i++){ var a=i*Math.PI/8, r=i%2?31:46; s+='<path d="M'+(50+13*Math.cos(a)).toFixed(1)+' '+(50+13*Math.sin(a)).toFixed(1)+'L'+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)+'"/>'; } return s; })();
 var GLOW = '<svg class="glow" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#halo)"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">'+RAYS+'</g><circle cx="50" cy="50" r="7" fill="#fff6d2" stroke="currentColor" stroke-width="1.5"/></svg>';
@@ -202,6 +205,7 @@ function titleArt(s, l){
   if (s.art==='dark') return l.n===3 ? pl('duelo',18,'Grabado de un escudo con dos varitas cruzadas','',1) : pl('craneo',20,'Grabado de una calavera sobre un libro, junto a una vela','',1);
   if (s.art==='astro') return l.n===3 ? pl('armilar',16,'Grabado de una esfera armilar','',1) : pl('telescopio',17,'Grabado de un telescopio','',1);
   if (s.art==='transf') return pl('tetera',20,'Grabado de una tetera a medio transformar en ratón','',1);
+  if (l.n===2) return pl('estatuto',16.5,'Grabado de un pergamino con un sello de lacre','',1);
   return pl('sombrero',20,'Grabado de un sombrero de mago sobre un libro, con una varita','',1);
 }
 function pillar(art, title, text){ return '<div class="tile pil"><span class="pi">'+art+'</span><div><h4>'+title+'</h4><p>'+text+'</p></div></div>'; }
@@ -277,6 +281,69 @@ var BOOK = [
         '<p>La profesora organizó la práctica por casas, empezando por Gryffindor, para que todos trabajaran Wingardium Leviosa.</p>'+
         '<div class="qa"><b>¿Cómo se llama la magia sin pronunciar el hechizo?</b>Magia no verbal.</div>'+
         '<div class="qa"><b>¿Cómo se escribe squib?</b>S-Q-U-I-B.</div>' }
+   ]
+  ] },
+  { title:'Fundamentos y regulación de la práctica mágica', pages:[
+   [ { t:'¿Encantamiento o transformación?', html:
+        '<div class="tiles">'+
+          '<div class="tile cen">'+ig('pluma','Grabado de una pluma','width:7.6em')+'<h4>Encantamiento</h4><p>Modifica las <strong>propiedades</strong> de un objeto o de una criatura. Una pluma que flota sigue siendo una pluma.</p></div>'+
+          '<div class="tile cen">'+ig('tetera','Grabado de una tetera que se transforma en ratón','width:5.4em')+'<h4>Transformación</h4><p>Modifica su <strong>forma</strong>. Una tetera puede acabar convertida en ratón.</p></div>'+
+        '</div>' },
+     { t:'Por qué falla un hechizo', html:
+        '<p>El fallo suele estar en el uso incorrecto de uno de sus cuatro componentes:</p>'+
+        '<ul class="l dos">'+
+          '<li>Pronunciación</li><li>Movimiento de varita</li><li>Fuerza de voluntad</li><li>Concentración</li>'+
+        '</ul>' },
+     { t:'Para qué nacieron las varitas', html:
+        '<p>Se desarrollaron para <strong>canalizar y controlar la magia</strong> con mayor precisión y seguridad, no para aumentar el poder natural.</p>' }
+   ],
+   [ { t:'El congelador de llamas', html:
+        '<img class="fr-r med" src="img/hoguera.webp" width="819" height="729" alt="Grabado de una hoguera de llamas azules" style="width:11em">'+
+        '<p>Es un encantamiento que <strong>elimina el calor del fuego</strong>. Parecía que las llamas quemaban a la víctima, pero no le causaban ningún daño.</p><p>Lo estudiaremos en cursos posteriores.</p>' },
+     { t:'El Estatuto Internacional del Secreto', html:
+        '<p>Convivir abiertamente con los muggles era cada vez más peligroso. El Consejo de Magos lo comprendió y decidió que el mundo mágico debía ocultarse.</p>'+
+        '<ol class="tl">'+
+          '<li><b>1689</b><span>Se <strong>firma</strong> el Estatuto.</span></li>'+
+          '<li><b>1692</b><span>Lo reconocen oficialmente todos los gobiernos.</span></li>'+
+          '<li><b>1707</b><span>Se funda el Ministerio de Magia británico para hacer cumplir las leyes.</span></li>'+
+        '</ol>'+
+        '<p>Desde entonces, brujas y magos escondemos nuestros poderes y evitamos, en lo posible, el contacto con personas no mágicas.</p>' }
+   ],
+   [ { t:'Qué protege el Estatuto', html:
+        '<ul class="l">'+
+          '<li>A la <strong>comunidad mágica</strong>.</li>'+
+          '<li>Nuestra <strong>cultura y tradiciones</strong>.</li>'+
+          '<li>A las <strong>criaturas mágicas</strong>.</li>'+
+          '<li>Los <strong>recursos mágicos</strong>.</li>'+
+          '<li>La <strong>paz</strong>: evita conflictos entre quienes tienen magia y quienes no.</li>'+
+        '</ul>'+
+        '<div class="aside"><b>Quién se encarga</b>Cada gobierno mágico debe ocultar cualquier prueba de magia en su territorio, incluidas las plantas y los animales mágicos.</div>' },
+     { t:'Los muggles y la magia', html:
+        '<p>Con el paso de los siglos, la magia se convirtió para ellos en una leyenda. Brujas, dragones y duendes acabaron en los cuentos, aunque muchas de esas historias nacieron de hechos reales.</p>'+
+        pillar(ig('busto','Grabado de un busto con los ojos cerrados','width:4.6em'),'Los obliviadores','Cuando un incidente es demasiado evidente para ocultarlo, el Ministerio los envía a <strong>modificar los recuerdos</strong> de los muggles que lo han presenciado.') }
+   ],
+   [ { t:'La magia en menores de edad', html:
+        '<p>El <strong>Decreto para la Restricción Razonable de la Hechicería en Menores</strong>, de <strong>1875</strong>, les prohíbe practicar magia fuera de las zonas autorizadas, como Hogwarts y Hogsmeade.</p>' },
+     { t:'El Rastro', html:
+        '<img class="fr-r med" src="img/lupa.webp" width="722" height="609" alt="Grabado de una lupa que examina una varita" style="width:11em">'+
+        '<p>Es el encantamiento que detecta la magia de brujas y magos <strong>menores de 17 años</strong>.</p>'+
+        '<p>Lo supervisa la Oficina Contra el Uso Incorrecto de la Magia, que pertenece al Ministerio.</p>'+
+        '<div class="aside"><b>Consecuencias</b>Según la gravedad, van desde una advertencia oficial hasta la expulsión de la escuela.</div>' },
+     { t:'Las excepciones', html:
+        '<ul class="l">'+
+          '<li><strong>Defensa propia.</strong> Se puede usar magia si la vida corre peligro.</li>'+
+          '<li><strong>Magia accidental.</strong> La de niños que aún no tienen edad de ir a la escuela ni varita. Puede intervenir el Escuadrón de Reversión de Magia Accidental.</li>'+
+        '</ul>' }
+   ],
+   [ { t:'Los límites del Rastro', html:
+        '<p>Detecta que se ha hecho magia en una zona, pero <strong>no identifica quién la ha hecho</strong>.</p>'+
+        '<div class="tiles">'+
+          '<div class="tile cen">'+ig('casa','Grabado de una casa','width:6.6em')+'<h4>Con adultos mágicos</h4><p>Puede pasar la magia por alto, porque no distingue al adulto del menor. El Ministerio confía en que los padres vigilen a sus hijos.</p></div>'+
+          '<div class="tile cen">'+ig('casa','Grabado de una casa','width:6.6em;transform:scaleX(-1)')+'<h4>Con padres muggles</h4><p>Si detecta magia en la casa, el Ministerio suele considerar responsable al menor.</p></div>'+
+        '</div>'+
+        '<p>Puede parecer injusto, pero se considera una herramienta importante para mantener el Estatuto.</p>'+
+        '<div class="qa"><b>¿Quedan restos de los hechizos en la varita?</b>Sí. El Ministerio puede examinarla para averiguarlo.</div>'+
+        '<div class="quote">Un buen mago no es el que nunca comete errores, sino el que comprende por qué los cometió y aprende a corregirlos.</div>' }
    ]
   ] }
  ] },
